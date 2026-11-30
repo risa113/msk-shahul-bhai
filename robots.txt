@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /images/
 
 Sitemap: https://risa113.github.io/msk-shahul-bhai/sitemap.xml

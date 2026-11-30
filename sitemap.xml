@@ -1,45 +1,423 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-founder.webp</image:loc>
+      <image:title>MSK Shahul Bhai Biryani Founder &amp; Brand Banner</image:title>
+      <image:caption>Shahul Bhai banner featuring MSK Shahul Bhai Biryani and signature platter in Melapalayam, Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-logo.png</image:loc>
+      <image:title>MSK Catering Service Official Logo</image:title>
+      <image:caption>Official crest logo of MSK Shahul Bhai Biryani and MSK Catering Service in Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-logo.webp</image:loc>
+      <image:title>MSK Shahul Bhai Biryani Crest Emblem</image:title>
+      <image:caption>MSK Catering Service circular brand logo badge</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-tirunelveli-hero.webp</image:loc>
+      <image:title>Handi Dum Biryani – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Steaming authentic biryani served in a copper handi at MSK Shahul Bhai Biryani in Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-restaurant-melapalayam-ambience.webp</image:loc>
+      <image:title>Dining Ambience – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Warm family dining room inside MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-dum-mutton-biryani-tirunelveli.webp</image:loc>
+      <image:title>Signature Dum Mutton Biryani in Copper Handi</image:title>
+      <image:caption>Slow-cooked signature biryani in hammered copper handi at MSK Shahul Bhai Biryani</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-wedding-catering-tirunelveli.webp</image:loc>
+      <image:title>Wedding Catering Copper Biryani Vessels</image:title>
+      <image:caption>Copper biryani vessels prepared for wedding catering in Tirunelveli by MSK Catering Service</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-feast-platter-tirunelveli.webp</image:loc>
+      <image:title>Celebration Feast Platter</image:title>
+      <image:caption>Biryani celebration feast platter with spiced starters, raita, and traditional salna</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-whole-spice-biryani-craft.webp</image:loc>
+      <image:title>Whole Spice Craft – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Aromatic whole spices, star anise, saffron, and cardamom used in authentic biryani cooking</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-mandi-melapalayam.webp</image:loc>
+      <image:title>Chicken Mandi – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Chicken Mandi served with aromatic mandi rice and smoky chutney</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-mutton-biryani-tirunelveli.webp</image:loc>
+      <image:title>Mutton Biryani – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Mutton Biryani served hot with onion raita and traditional salna</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-malabar-chicken-chukka.webp</image:loc>
+      <image:title>Malabar Chicken Chukka – Spicy – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Malabar Chicken Chukka – Spicy pan-roasted with crushed pepper and curry leaves</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-alfaham-chicken-melapalayam.webp</image:loc>
+      <image:title>Alfaham Chicken – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Alfaham Chicken charcoal-grilled Arabian spiced chicken</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/menu/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-mandi-melapalayam.webp</image:loc>
+      <image:title>Chicken Mandi (Mandi Specials)</image:title>
+      <image:caption>Chicken Mandi served with aromatic mandi rice and smoky chutney</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-alfaham-mandi-tirunelveli.webp</image:loc>
+      <image:title>Alfaham Mandi (Mandi Specials)</image:title>
+      <image:caption>Alfaham Mandi with charcoal-grilled chicken over spiced mandi rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-fish-mandi-tirunelveli.webp</image:loc>
+      <image:title>Fish Mandi (Mandi Specials)</image:title>
+      <image:caption>Fish Mandi featuring seared spiced fish over aromatic rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-golden-mandi-melapalayam.webp</image:loc>
+      <image:title>Golden Mandi (Mandi Specials)</image:title>
+      <image:caption>Golden Mandi topped with roasted chicken and saffron-tinted mandi rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-masala-peri-peri-mandi.webp</image:loc>
+      <image:title>Masala Peri Peri Mandi (Mandi Specials)</image:title>
+      <image:caption>Masala Peri Peri Mandi with spiced grilled chicken over fragrant rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-mutton-biryani-tirunelveli.webp</image:loc>
+      <image:title>Mutton Biryani (Biryani Collection)</image:title>
+      <image:caption>Mutton Biryani served hot with onion raita and traditional salna</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-biryani-tirunelveli.webp</image:loc>
+      <image:title>Chicken Biryani (Biryani Collection)</image:title>
+      <image:caption>Chicken Biryani garnished with whole spices and fresh coriander</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-fish-biryani-melapalayam.webp</image:loc>
+      <image:title>Fish Biryani (Biryani Collection)</image:title>
+      <image:caption>Fish Biryani prepared with spiced fish fillets and fragrant rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-prawn-biryani-tirunelveli.webp</image:loc>
+      <image:title>Prawn Biryani (Biryani Collection)</image:title>
+      <image:caption>Prawn Biryani cooked with spiced prawns and seasoned rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-hyderabadi-biryani.webp</image:loc>
+      <image:title>Hyderabadi Biryani (Biryani Collection)</image:title>
+      <image:caption>Hyderabadi Biryani layered with saffron basmati rice, fried onions, and herbs</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-egg-biryani-melapalayam.webp</image:loc>
+      <image:title>Egg Biryani (Biryani Collection)</image:title>
+      <image:caption>Egg Biryani topped with spiced boiled eggs and aromatic biryani rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-white-biryani-tirunelveli.webp</image:loc>
+      <image:title>White Biryani (Biryani Collection)</image:title>
+      <image:caption>White Biryani crafted with delicately spiced fragrant white grains</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-thokku-biryani-melapalayam.webp</image:loc>
+      <image:title>Thokku Biryani (Biryani Collection)</image:title>
+      <image:caption>Thokku Biryani served with deeply spiced onion-tomato thokku</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-ghee-rice-tirunelveli.webp</image:loc>
+      <image:title>Ghee Rice (Rice Varieties)</image:title>
+      <image:caption>Ghee Rice garnished with roasted cashews, raisins, and crispy onions</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-coconut-rice.webp</image:loc>
+      <image:title>Coconut Rice (Rice Varieties)</image:title>
+      <image:caption>Coconut Rice tempered with fresh curry leaves and grated coconut</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-white-rice.webp</image:loc>
+      <image:title>White Rice (Rice Varieties)</image:title>
+      <image:caption>Steaming fluffy White Rice served warm for pairing with gravies</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-mutton-agni-gravy.webp</image:loc>
+      <image:title>Mutton Agni Gravy (Mutton Gravy Specials)</image:title>
+      <image:caption>Mutton Agni Gravy slow-cooked in bold dark roasted spices</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-mutton-masala-gravy.webp</image:loc>
+      <image:title>Mutton Masala Gravy (Mutton Gravy Specials)</image:title>
+      <image:caption>Mutton Masala Gravy simmered with traditional whole spice aromatics</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-agni-gravy.webp</image:loc>
+      <image:title>Chicken Agni Gravy (Chicken Gravy Specials)</image:title>
+      <image:caption>Chicken Agni Gravy cooked in rich, spiced red masala</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-masala-gravy.webp</image:loc>
+      <image:title>Chicken Masala Gravy (Chicken Gravy Specials)</image:title>
+      <image:caption>Chicken Masala Gravy finished with fresh coriander leaves</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-malabar-chicken-chukka.webp</image:loc>
+      <image:title>Malabar Chicken Chukka – Spicy (Malabar Chukka Specials)</image:title>
+      <image:caption>Malabar Chicken Chukka – Spicy pan-roasted with crushed pepper and curry leaves</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-malabar-mutton-chukka.webp</image:loc>
+      <image:title>Malabar Mutton Chukka – Spicy (Malabar Chukka Specials)</image:title>
+      <image:caption>Malabar Mutton Chukka – Spicy slow-roasted with shallots and black pepper</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-65-tirunelveli.webp</image:loc>
+      <image:title>Chicken 65 (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Chicken 65 garnished with fried curry leaves and fresh lime wedges</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-golden-65.webp</image:loc>
+      <image:title>Golden 65 (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Golden 65 crisp golden-fried boneless chicken bites</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-green-65.webp</image:loc>
+      <image:title>Green 65 (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Green 65 chicken marinated with fresh mint, coriander, and green chillies</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-grilled-chicken-melapalayam.webp</image:loc>
+      <image:title>Grilled Chicken (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Grilled Chicken flame-roasted with herb marinade and charred lemon</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-tandoori-chicken-tirunelveli.webp</image:loc>
+      <image:title>Tandoori Chicken (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Tandoori Chicken roasted chicken quarters served with sliced onion rings</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-alfaham-chicken-melapalayam.webp</image:loc>
+      <image:title>Alfaham Chicken (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Alfaham Chicken charcoal-grilled Arabian spiced chicken</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-agara-red-spicy-chicken.webp</image:loc>
+      <image:title>Agara Red Spicy Chicken (Fried &amp; Grilled Specials)</image:title>
+      <image:caption>Agara Red Spicy Chicken coated in deep red spicy masala</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/menu/mandi/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-chicken-mandi-melapalayam.webp</image:loc>
+      <image:title>Chicken Mandi – Evening Arabian Mandi (6:30 PM)</image:title>
+      <image:caption>Chicken Mandi served with aromatic mandi rice and smoky chutney</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-alfaham-mandi-tirunelveli.webp</image:loc>
+      <image:title>Alfaham Mandi – Evening Arabian Mandi (6:30 PM)</image:title>
+      <image:caption>Alfaham Mandi with charcoal-grilled chicken over spiced mandi rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-fish-mandi-tirunelveli.webp</image:loc>
+      <image:title>Fish Mandi – Evening Arabian Mandi (6:30 PM)</image:title>
+      <image:caption>Fish Mandi featuring seared spiced fish over aromatic rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-golden-mandi-melapalayam.webp</image:loc>
+      <image:title>Golden Mandi – Evening Arabian Mandi (6:30 PM)</image:title>
+      <image:caption>Golden Mandi topped with roasted chicken and saffron-tinted mandi rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-masala-peri-peri-mandi.webp</image:loc>
+      <image:title>Masala Peri Peri Mandi – Evening Arabian Mandi (6:30 PM)</image:title>
+      <image:caption>Masala Peri Peri Mandi with spiced grilled chicken over fragrant rice</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/signature/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-dum-mutton-biryani-tirunelveli.webp</image:loc>
+      <image:title>Culinary Craft From the Handi – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Traditional copper handi filled with signature biryani at MSK Shahul Bhai Biryani Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/menu/msk-shahul-bhai-alfaham-mandi-tirunelveli.webp</image:loc>
+      <image:title>Mandi Specials – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Alfaham Mandi served over aromatic rice at MSK Shahul Bhai Biryani in Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-tirunelveli-hero.webp</image:loc>
+      <image:title>Biryani Collection – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Steaming copper handi of authentic biryani at MSK Shahul Bhai Biryani Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-whole-spice-biryani-craft.webp</image:loc>
+      <image:title>Whole Spice &amp; Chukka Heritage – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Whole biryani spices and saffron in an antique spoon beside a copper handi</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/catering/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-wedding-catering-tirunelveli.webp</image:loc>
+      <image:title>Celebration Banquet Spread – MSK Catering Service</image:title>
+      <image:caption>Grand banquet table prepared for wedding catering in Tirunelveli with steaming copper biryani handis</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-marriage-catering-melapalayam.webp</image:loc>
+      <image:title>Traditional Deg &amp; Handi Service – MSK Catering Service</image:title>
+      <image:caption>Steaming copper biryani deg vessels arranged for marriage catering in Melapalayam</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-feast-platter-tirunelveli.webp</image:loc>
+      <image:title>Curated Feast Accompaniments – MSK Catering Service</image:title>
+      <image:caption>Biryani feast platter with spiced starters, raita, and salna by MSK Catering Service</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/wedding-catering/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-marriage-catering-melapalayam.webp</image:loc>
+      <image:title>Wedding &amp; Marriage Catering – MSK Catering Service</image:title>
+      <image:caption>Steaming copper biryani vessels arranged for wedding and marriage catering in Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-wedding-catering-tirunelveli.webp</image:loc>
+      <image:title>Celebration Banquet Spread – Wedding Catering Tirunelveli</image:title>
+      <image:caption>Grand banquet table prepared for wedding catering in Tirunelveli with steaming copper biryani handis</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-feast-platter-tirunelveli.webp</image:loc>
+      <image:title>Curated Feast Accompaniments – Wedding Catering Tirunelveli</image:title>
+      <image:caption>Biryani feast platter with spiced starters, raita, and salna by MSK Catering Service</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/about/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-founder.webp</image:loc>
+      <image:title>Shahul Bhai – Founder of MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Shahul Bhai portrait banner in Melapalayam, Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-restaurant-beverages.webp</image:loc>
+      <image:title>Traditional Accompaniments &amp; Refreshments</image:title>
+      <image:caption>House beverages and accompaniments served at MSK Shahul Bhai Biryani in Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-restaurant-melapalayam-ambience.webp</image:loc>
+      <image:title>Warm Evening Dining Ambience – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Warm dining ambience inside MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-tirunelveli-hero.webp</image:loc>
+      <image:title>From the Copper Handi – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Steaming copper handi of authentic biryani served at MSK Shahul Bhai Biryani</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-whole-spice-biryani-craft.webp</image:loc>
+      <image:title>Whole Spice Tempering – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Whole biryani spices and saffron prepared in the MSK Shahul Bhai Biryani kitchen</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-salna-gravy-tirunelveli.webp</image:loc>
+      <image:title>Traditional Accompaniments – MSK Shahul Bhai Biryani</image:title>
+      <image:caption>Slow-simmered biryani salna and traditional gravies served in copper bowls</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
   </url>
 </urlset>
