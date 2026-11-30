@@ -53,8 +53,13 @@ export const BRAND_IMAGES = {
   },
   logoPng: {
     path: 'images/msk-shahul-bhai-biryani-logo.png',
-    width: 256,
-    height: 317,
+    width: 420,
+    height: 520,
+  },
+  beverages: {
+    path: 'images/msk-shahul-bhai-restaurant-beverages.webp',
+    width: 1100,
+    height: 821,
   },
   heroBiryani: {
     path: 'images/msk-shahul-bhai-biryani-tirunelveli-hero.webp',
@@ -119,6 +124,8 @@ export const BRAND = {
     'Since 2016, serving food lovers in Melapalayam and Tirunelveli with slow-cooked authentic biryani, evening Arabian-style Mandi from 6:30 PM onwards, speciality gravies, grilled dishes, and celebration catering.',
   logoPath: assetUrl(BRAND_IMAGES.logoWebp.path),
   logoFallbackPath: assetUrl(BRAND_IMAGES.logoPng.path),
+  domain: 'mskshahulbhaibiriyani.com',
+  websiteUrl: 'https://mskshahulbhaibiriyani.com',
   email: 'mskshahulbhaibiriyani@gmail.com',
   instagramUrl: 'https://www.instagram.com/msk_shahul_bhai_biryani',
   instagramHandle: '@msk_shahul_bhai_biryani',
@@ -197,6 +204,10 @@ export const PRIMARY_WHATSAPP_LINE = CONTACT_LINES[0]
 export function buildWhatsAppUrl(rawDigits: string, message: string): string {
   const cleanDigits = rawDigits.replace(/[^\d]/g, '')
   return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(message)}`
+}
+
+export function buildMailtoUrl(toEmail: string, subject: string, body: string): string {
+  return `mailto:${toEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 export const NAV_ITEMS = [

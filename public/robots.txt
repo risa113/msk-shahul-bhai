@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /images/
 
-Sitemap: https://msk-shahul-bhai.vercel.app/sitemap.xml
+Sitemap: https://mskshahulbhaibiriyani.com/sitemap.xml

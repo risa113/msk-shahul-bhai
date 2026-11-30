@@ -1,47 +1,140 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, ArrowUpRight, CheckCircle2, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppBrandIcon } from '../components/BrandIcons'
 import { Reveal, SectionHeading } from '../components/MotionSection'
 import { SeoHead } from '../components/SeoHead'
 import {
+  BRAND,
   BRAND_IMAGES,
   CATERING_CATEGORIES,
   CATERING_GALLERY,
   CONTACT_LINES,
   assetUrl,
+  buildMailtoUrl,
   buildWhatsAppUrl,
 } from '../data/restaurant'
 import { getRouteSeo } from '../seo/seoConfig'
+import { getEnquiryConfig } from '../seo/siteConfig'
 
 export function CateringPage() {
+  const [customerName, setCustomerName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
+  const [guestCount, setGuestCount] = useState('')
   const [occasion, setOccasion] = useState<string>(CATERING_CATEGORIES[0].title)
   const [eventDate, setEventDate] = useState('')
   const [venue, setVenue] = useState('')
   const [notes, setNotes] = useState('')
   const [selectedLine, setSelectedLine] = useState<string>(CONTACT_LINES[0].rawDigits)
   const [preparedUrl, setPreparedUrl] = useState<string | null>(null)
+  const [preparedMailtoUrl, setPreparedMailtoUrl] = useState<string | null>(null)
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'mailto'>('idle')
   const breadcrumbs = getRouteSeo('catering').breadcrumbs
 
-  function handleEnquirySubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleEnquirySubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+
+    const { enquiryEmail, enquiryApiUrl, formSubmitEmail } = getEnquiryConfig()
+    const targetEmail = enquiryEmail || BRAND.email
 
     const lines = [
       'Hello MSK Shahul Bhai Biryani,',
       'I would like to enquire for catering / bulk biryani orders:',
       '',
+      customerName ? `• Name: ${customerName}` : null,
+      customerPhone ? `• Phone / WhatsApp: ${customerPhone}` : null,
+      customerEmail ? `• Email: ${customerEmail}` : null,
       `• Occasion Type: ${occasion}`,
       eventDate ? `• Preferred Date: ${eventDate}` : null,
+      guestCount ? `• Estimated Guests: ${guestCount}` : null,
       venue ? `• Location / Venue: ${venue}` : null,
       notes ? `• Additional Details: ${notes}` : null,
       '',
-      'Please connect with me to discuss arrangements. Thank you.',
+      `Submitted via ${BRAND.domain}. Please connect with me to discuss arrangements. Thank you.`,
     ].filter(Boolean)
 
-    const url = buildWhatsAppUrl(selectedLine, lines.join('\n'))
+    const formattedText = lines.join('\n')
+    const url = buildWhatsAppUrl(selectedLine, formattedText)
+    const mailSubject = `MSK Catering Enquiry: ${occasion}${customerName ? ` (${customerName})` : ''}`
+    const mailtoUrl = buildMailtoUrl(targetEmail, mailSubject, formattedText)
+
     setPreparedUrl(url)
+    setPreparedMailtoUrl(mailtoUrl)
+    setEmailStatus('sending')
+
+    // Open WhatsApp immediately within user gesture to prevent popup blocking
     window.open(url, '_blank', 'noopener,noreferrer')
+
+    let delivered = false
+
+    try {
+      const apiRes = await fetch(enquiryApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          name: customerName,
+          phone: customerPhone,
+          email: customerEmail,
+          occasion,
+          eventDate,
+          guestCount,
+          venue,
+          notes,
+          selectedLine,
+        }),
+      })
+      if (apiRes.ok) {
+        const result = (await apiRes.json()) as { emailSent?: boolean }
+        delivered = Boolean(result.emailSent)
+      }
+    } catch {
+      delivered = false
+    }
+
+    if (!delivered && formSubmitEmail) {
+      try {
+        const fsRes = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(formSubmitEmail)}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            keepalive: true,
+            body: JSON.stringify({
+              name: customerName || 'Website Visitor',
+              phone: customerPhone,
+              email: customerEmail || targetEmail,
+              _subject: mailSubject,
+              occasion,
+              preferredDate: eventDate,
+              estimatedGuests: guestCount,
+              venue,
+              notes,
+              message: formattedText,
+            }),
+          }
+        )
+        if (fsRes.ok) {
+          delivered = true
+        }
+      } catch {
+        delivered = false
+      }
+    }
+
+    if (delivered) {
+      setEmailStatus('sent')
+    } else {
+      setEmailStatus('mailto')
+      const mailTrigger = document.createElement('a')
+      mailTrigger.href = mailtoUrl
+      mailTrigger.click()
+    }
   }
 
   return (
@@ -257,6 +350,78 @@ export function CateringPage() {
                 onSubmit={handleEnquirySubmit}
                 className="space-y-5 rounded-3xl border border-gold/45 bg-white p-6 shadow-[0_20px_50px_-24px_rgba(63,9,19,0.18)] sm:p-8"
               >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="customer-name"
+                      className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="customer-name"
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Full name"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="customer-phone"
+                      className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
+                    >
+                      Phone / WhatsApp Number
+                    </label>
+                    <input
+                      id="customer-phone"
+                      type="tel"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="+91 98XXX XXXXX"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="customer-email"
+                      className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
+                    >
+                      Your Email (Optional)
+                    </label>
+                    <input
+                      id="customer-email"
+                      type="email"
+                      value={customerEmail}
+                      onChange={(e) => setCustomerEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="guest-count"
+                      className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
+                    >
+                      Estimated Guests (Optional)
+                    </label>
+                    <input
+                      id="guest-count"
+                      type="text"
+                      value={guestCount}
+                      onChange={(e) => setGuestCount(e.target.value)}
+                      placeholder="e.g. 150 guests"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label
                     htmlFor="occasion-type"
@@ -369,25 +534,47 @@ export function CateringPage() {
                   className="msk-btn group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-brand-primary px-6 py-4 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
                 >
                   <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
-                  <span>Enquire for Catering</span>
+                  <span>Send to WhatsApp &amp; Email</span>
                   <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
                 </button>
 
                 {preparedUrl && (
-                  <p className="flex items-start gap-2 text-xs text-brand-primary" role="status">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>
-                      WhatsApp message prepared.{' '}
+                  <div
+                    className="space-y-2.5 rounded-xl border border-brand-primary/20 bg-cream-soft p-4 text-xs text-ink"
+                    role="status"
+                  >
+                    <p className="flex items-start gap-2 font-medium text-brand-primary">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        {emailStatus === 'sending' &&
+                          'WhatsApp enquiry opened. Dispatching email to MSK Shahul Bhai Biryani...'}
+                        {emailStatus === 'sent' &&
+                          `WhatsApp enquiry opened and email sent directly to ${BRAND.email}.`}
+                        {(emailStatus === 'mailto' || emailStatus === 'idle') &&
+                          `WhatsApp enquiry opened & email message prepared for ${BRAND.email}.`}
+                      </span>
+                    </p>
+                    <div className="flex flex-wrap gap-3 pt-1">
                       <a
                         href={preparedUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-semibold underline hover:text-brand-deep"
+                        className="inline-flex items-center gap-1.5 font-semibold text-brand-primary underline hover:text-brand-deep"
                       >
-                        Open WhatsApp enquiry link
+                        <WhatsAppBrandIcon className="h-3.5 w-3.5" />
+                        <span>Open WhatsApp Enquiry</span>
                       </a>
-                    </span>
-                  </p>
+                      {preparedMailtoUrl && (
+                        <a
+                          href={preparedMailtoUrl}
+                          className="inline-flex items-center gap-1.5 font-semibold text-brand-primary underline hover:text-brand-deep"
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>Send via Email ({BRAND.email})</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 )}
               </form>
             </Reveal>

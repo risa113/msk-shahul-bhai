@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BRAND, CONTACT_LINES, NAV_ITEMS, buildWhatsAppUrl } from '../data/restaurant'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from './BrandIcons'
@@ -122,9 +122,18 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={`mailto:${BRAND.email}`}
+                  className="group inline-flex items-center gap-2 transition-colors hover:text-gold-soft"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-gold" />
+                  <span className="truncate">{BRAND.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={BRAND.instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noreferrer"
                   className="group inline-flex items-center gap-2 transition-colors hover:text-gold-soft"
                 >
                   <InstagramBrandIcon className="h-3.5 w-3.5 text-gold" />
@@ -136,12 +145,21 @@ export function Footer() {
                 <a
                   href={BRAND.mapsUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noreferrer"
                   className="group inline-flex items-center gap-2 transition-colors hover:text-gold-soft"
                 >
                   <MapPin className="h-3.5 w-3.5 text-gold" />
                   <span>Google Maps Directions</span>
                   <ArrowUpRight className="msk-arrow-diag h-3 w-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND.websiteUrl}
+                  className="group inline-flex items-center gap-2 transition-colors hover:text-gold-soft"
+                >
+                  <Globe className="h-3.5 w-3.5 text-gold" />
+                  <span>{BRAND.domain}</span>
                 </a>
               </li>
             </ul>

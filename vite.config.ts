@@ -20,13 +20,6 @@ function resolveDeployTarget() {
     }
   }
 
-  const vercelHost =
-    env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
-    env.VERCEL_URL?.trim()
-  const defaultOrigin = vercelHost
-    ? `https://${vercelHost.replace(/^https?:\/\//, '')}`
-    : 'https://msk-shahul-bhai.vercel.app'
-
   const normalizedBase = explicitBase
     ? explicitBase.endsWith('/')
       ? explicitBase
@@ -35,7 +28,7 @@ function resolveDeployTarget() {
 
   return {
     base: normalizedBase,
-    siteOrigin: explicitOrigin || defaultOrigin,
+    siteOrigin: explicitOrigin || 'https://mskshahulbhaibiriyani.com',
   }
 }
 

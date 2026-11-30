@@ -1,7 +1,16 @@
 import { MENU_DATA } from '../data/menuData'
-import { ABOUT_STORY, BRAND, BRAND_IMAGES, CONTACT_LINES } from '../data/restaurant'
+import {
+  ABOUT_STORY,
+  BRAND,
+  BRAND_IMAGES,
+  CATERING_GALLERY,
+  CONTACT_LINES,
+  RESTAURANT_GALLERY,
+  SIGNATURE_SHOWCASE,
+} from '../data/restaurant'
 import {
   getAnalyticsConfig,
+  getBasePath,
   toAbsoluteAssetUrl,
   toAbsoluteSiteUrl,
 } from './siteConfig'
@@ -83,14 +92,35 @@ function buildRestaurantNode() {
       height: BRAND_IMAGES.logoPng.height,
     },
     image: [
+      toAbsoluteAssetUrl(BRAND_IMAGES.founderPortrait.path),
       toAbsoluteAssetUrl(BRAND_IMAGES.heroBiryani.path),
       toAbsoluteAssetUrl(BRAND_IMAGES.restaurantAmbience.path),
       toAbsoluteAssetUrl(BRAND_IMAGES.weddingCatering.path),
+      toAbsoluteAssetUrl(BRAND_IMAGES.feastPlatter.path),
+      toAbsoluteAssetUrl(BRAND_IMAGES.spiceCraft.path),
     ],
     description: ABOUT_STORY.shortSummary,
     foundingDate: BRAND.establishedYear,
     telephone: CONTACT_LINES.map((line) => `+${line.rawDigits}`),
     email: BRAND.email,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: `+${CONTACT_LINES[0].rawDigits}`,
+        email: BRAND.email,
+        contactType: 'customer service',
+        availableLanguage: ['English', 'Tamil'],
+        areaServed: 'IN',
+        url: `https://wa.me/${CONTACT_LINES[0].rawDigits}`,
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: `+${CONTACT_LINES[1].rawDigits}`,
+        contactType: 'reservations',
+        availableLanguage: ['English', 'Tamil'],
+        areaServed: 'IN',
+      },
+    ],
     servesCuisine: ['Indian', 'Biryani', 'Arabian Mandi', 'South Indian'],
     hasMenu: `${toAbsoluteSiteUrl('/menu/')}#menu`,
     hasMap: BRAND.mapsUrl,
@@ -108,6 +138,8 @@ function buildRestaurantNode() {
     sameAs: [
       BRAND.instagramUrl,
       `https://wa.me/${CONTACT_LINES[0].rawDigits}`,
+      BRAND.mapsUrl,
+      'https://risa113.github.io/msk-shahul-bhai/',
     ],
   }
 }
@@ -335,6 +367,19 @@ export function getRouteSeo(key: RouteSeoKey): RouteSeoMeta {
       inLanguage: 'en-IN',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': RESTAURANT_ID },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+        contentUrl: ogImage,
+        caption: cfg.ogImageAlt,
+      },
+      relatedLink: [
+        BRAND.instagramUrl,
+        BRAND.mapsUrl,
+        `https://wa.me/${CONTACT_LINES[0].rawDigits}`,
+        toAbsoluteSiteUrl('/menu/'),
+        toAbsoluteSiteUrl('/catering/'),
+      ],
       breadcrumb: { '@id': breadcrumbId },
     },
     buildBreadcrumbNode(breadcrumbId, cfg.breadcrumbs),
@@ -447,5 +492,200 @@ export function renderSeoHeadTags(key: RouteSeoKey): string {
 
   tags.push(`<script type="application/ld+json">${jsonLd}</script>`)
   return tags.join('\n    ')
+}
+
+export interface SitemapImageEntry {
+  loc: string
+  title: string
+  caption: string
+  geoLocation: string
+}
+
+const GEO_TIRUNELVELI = 'Melapalayam, Tirunelveli, Tamil Nadu, India'
+
+function assetPathToSitemapEntry(
+  relativePath: string,
+  title: string,
+  caption: string
+): SitemapImageEntry {
+  return {
+    loc: toAbsoluteAssetUrl(relativePath),
+    title,
+    caption,
+    geoLocation: GEO_TIRUNELVELI,
+  }
+}
+
+export function getRouteSitemapImages(key: RouteSeoKey): SitemapImageEntry[] {
+  const map = new Map<string, SitemapImageEntry>()
+  const add = (entry: SitemapImageEntry) => {
+    if (!map.has(entry.loc)) map.set(entry.loc, entry)
+  }
+
+  if (key === 'home') {
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.founderPortrait.path,
+        'MSK Shahul Bhai Biryani Founder & Brand Banner',
+        'Shahul Bhai banner featuring MSK Shahul Bhai Biryani and signature platter in Melapalayam, Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.logoPng.path,
+        'MSK Catering Service Official Logo',
+        'Official crest logo of MSK Shahul Bhai Biryani and MSK Catering Service in Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.logoWebp.path,
+        'MSK Shahul Bhai Biryani Crest Emblem',
+        'MSK Catering Service circular brand logo badge'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.heroBiryani.path,
+        'Handi Dum Biryani – MSK Shahul Bhai Biryani',
+        'Steaming authentic biryani served in a copper handi at MSK Shahul Bhai Biryani in Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.restaurantAmbience.path,
+        'Dining Ambience – MSK Shahul Bhai Biryani',
+        'Warm family dining room inside MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.dumMuttonBiryani.path,
+        'Signature Dum Mutton Biryani in Copper Handi',
+        'Slow-cooked signature biryani in hammered copper handi at MSK Shahul Bhai Biryani'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.weddingCatering.path,
+        'Wedding Catering Copper Biryani Vessels',
+        'Copper biryani vessels prepared for wedding catering in Tirunelveli by MSK Catering Service'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.feastPlatter.path,
+        'Celebration Feast Platter',
+        'Biryani celebration feast platter with spiced starters, raita, and traditional salna'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.spiceCraft.path,
+        'Whole Spice Craft – MSK Shahul Bhai Biryani',
+        'Aromatic whole spices, star anise, saffron, and cardamom used in authentic biryani cooking'
+      )
+    )
+    const featured = [
+      MENU_DATA[0].items[0],
+      MENU_DATA[1].items[0],
+      MENU_DATA[5].items[0],
+      MENU_DATA[6].items[5],
+    ]
+    for (const dish of featured) {
+      add({
+        loc: toAbsoluteSiteUrl(dish.image.replace(getBasePath(), '')),
+        title: `${dish.name} – MSK Shahul Bhai Biryani`,
+        caption: dish.imageAlt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  } else if (key === 'menu') {
+    for (const category of MENU_DATA) {
+      for (const dish of category.items) {
+        add({
+          loc: toAbsoluteSiteUrl(dish.image.replace(getBasePath(), '')),
+          title: `${dish.name} (${category.title})`,
+          caption: dish.imageAlt,
+          geoLocation: GEO_TIRUNELVELI,
+        })
+      }
+    }
+  } else if (key === 'mandi') {
+    for (const dish of MENU_DATA[0].items) {
+      add({
+        loc: toAbsoluteSiteUrl(dish.image.replace(getBasePath(), '')),
+        title: `${dish.name} – Evening Arabian Mandi (6:30 PM)`,
+        caption: dish.imageAlt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  } else if (key === 'signature') {
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.dumMuttonBiryani.path,
+        'Culinary Craft From the Handi – MSK Shahul Bhai Biryani',
+        'Traditional copper handi filled with signature biryani at MSK Shahul Bhai Biryani Tirunelveli'
+      )
+    )
+    for (const item of SIGNATURE_SHOWCASE) {
+      add({
+        loc: toAbsoluteSiteUrl(item.image.replace(getBasePath(), '')),
+        title: `${item.title} – MSK Shahul Bhai Biryani`,
+        caption: item.imageAlt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  } else if (key === 'catering') {
+    for (const photo of CATERING_GALLERY) {
+      add({
+        loc: toAbsoluteSiteUrl(photo.image.replace(getBasePath(), '')),
+        title: `${photo.title} – MSK Catering Service`,
+        caption: photo.alt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  } else if (key === 'wedding-catering') {
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.marriageCatering.path,
+        'Wedding & Marriage Catering – MSK Catering Service',
+        'Steaming copper biryani vessels arranged for wedding and marriage catering in Tirunelveli'
+      )
+    )
+    for (const photo of CATERING_GALLERY) {
+      add({
+        loc: toAbsoluteSiteUrl(photo.image.replace(getBasePath(), '')),
+        title: `${photo.title} – Wedding Catering Tirunelveli`,
+        caption: photo.alt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  } else if (key === 'about') {
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.founderPortrait.path,
+        'Shahul Bhai – Founder of MSK Shahul Bhai Biryani',
+        'Shahul Bhai portrait banner in Melapalayam, Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        BRAND_IMAGES.beverages.path,
+        'Traditional Accompaniments & Refreshments',
+        'House beverages and accompaniments served at MSK Shahul Bhai Biryani in Tirunelveli'
+      )
+    )
+    for (const photo of RESTAURANT_GALLERY) {
+      add({
+        loc: toAbsoluteSiteUrl(photo.image.replace(getBasePath(), '')),
+        title: `${photo.title} – MSK Shahul Bhai Biryani`,
+        caption: photo.alt,
+        geoLocation: GEO_TIRUNELVELI,
+      })
+    }
+  }
+
+  return Array.from(map.values())
 }
 

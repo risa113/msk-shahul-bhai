@@ -16,8 +16,18 @@ const {
   renderRoute,
   INDEXABLE_SITEMAP_ROUTES,
   LEGACY_REDIRECT_ROUTES,
+  getRouteSitemapImages,
   toAbsoluteSiteUrl,
 } = await import(entryModuleUrl)
+
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;')
+}
 
 function applyTemplate(baseTemplate, headTags, appHtml) {
   return baseTemplate
@@ -74,19 +84,34 @@ for (const redirect of LEGACY_REDIRECT_ROUTES) {
   console.log(`Generated legacy redirect ${redirect.fromPath} -> ${redirect.toPath}`)
 }
 
-// 4. Generate sitemap.xml (canonical HTTP 200 indexable routes only)
+// 4. Generate sitemap.xml with full Google Image Sitemap entries
 const today = new Date().toISOString().slice(0, 10)
-const sitemapEntries = INDEXABLE_SITEMAP_ROUTES.map(
-  (route) => `  <url>
-    <loc>${toAbsoluteSiteUrl(route.path)}</loc>
+let totalSitemapImages = 0
+const sitemapEntries = INDEXABLE_SITEMAP_ROUTES.map((route) => {
+  const images = getRouteSitemapImages(route.key)
+  totalSitemapImages += images.length
+  const imageTags = images
+    .map(
+      (img) => `    <image:image>
+      <image:loc>${escapeXml(img.loc)}</image:loc>
+      <image:title>${escapeXml(img.title)}</image:title>
+      <image:caption>${escapeXml(img.caption)}</image:caption>
+      <image:geo_location>${escapeXml(img.geoLocation)}</image:geo_location>
+    </image:image>`
+    )
+    .join('\n')
+
+  return `  <url>
+    <loc>${escapeXml(toAbsoluteSiteUrl(route.path))}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
+${imageTags}
   </url>`
-).join('\n')
+}).join('\n')
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapEntries}
 </urlset>
 `
@@ -96,11 +121,14 @@ fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
 if (writePublicSeo) {
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
 }
-console.log(`Generated sitemap.xml with ${INDEXABLE_SITEMAP_ROUTES.length} canonical URLs`)
+console.log(
+  `Generated sitemap.xml with ${INDEXABLE_SITEMAP_ROUTES.length} canonical URLs and ${totalSitemapImages} image entries`
+)
 
 // 5. Generate robots.txt
 const robotsTxt = `User-agent: *
 Allow: /
+Allow: /images/
 
 Sitemap: ${toAbsoluteSiteUrl('/sitemap.xml')}
 `
