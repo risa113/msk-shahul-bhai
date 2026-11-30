@@ -90,8 +90,12 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapEntries}
 </urlset>
 `
+const writePublicSeo = process.env.DEPLOY_TARGET?.trim() !== 'gh-pages'
+
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
-fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+if (writePublicSeo) {
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+}
 console.log(`Generated sitemap.xml with ${INDEXABLE_SITEMAP_ROUTES.length} canonical URLs`)
 
 // 5. Generate robots.txt
@@ -101,7 +105,9 @@ Allow: /
 Sitemap: ${toAbsoluteSiteUrl('/sitemap.xml')}
 `
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8')
-fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8')
+if (writePublicSeo) {
+  fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8')
+}
 console.log('Generated robots.txt')
 
 // 6. GitHub Pages .nojekyll and temporary SSR cleanup

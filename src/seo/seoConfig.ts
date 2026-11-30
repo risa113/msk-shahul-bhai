@@ -206,8 +206,8 @@ const ROUTE_SEO_CONFIG: Record<RouteSeoKey, Omit<RouteSeoMeta, 'canonicalUrl' | 
     description:
       'Discover MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli. Explore biryani, evening Mandi from 6:30 PM, speciality dishes and catering services.',
     robots: 'index, follow, max-image-preview:large',
-    ogImagePath: BRAND_IMAGES.heroBiryani.path,
-    ogImageAlt: 'Steaming copper handi of signature biryani at MSK Shahul Bhai Biryani in Tirunelveli',
+    ogImagePath: BRAND_IMAGES.founderPortrait.path,
+    ogImageAlt: 'Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem',
     preloadHero: true,
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },

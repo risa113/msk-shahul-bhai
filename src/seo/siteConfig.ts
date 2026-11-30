@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_ORIGIN = 'https://risa113.github.io'
+export const DEFAULT_SITE_ORIGIN = 'https://msk-shahul-bhai.vercel.app'
 
 export function normalizeSiteOrigin(): string {
   const envOrigin = import.meta.env.VITE_SITE_URL?.trim()

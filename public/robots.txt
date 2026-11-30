@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://risa113.github.io/msk-shahul-bhai/sitemap.xml
+Sitemap: https://msk-shahul-bhai.vercel.app/sitemap.xml
