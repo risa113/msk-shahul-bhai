@@ -1,15 +1,13 @@
-import type { CSSProperties } from 'react'
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   MapPin,
   Phone,
-  Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BiryaniMandiSection } from '../components/BiryaniMandiSection'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from '../components/BrandIcons'
+import { CinematicHeroStory } from '../components/CinematicHeroStory'
 import { FeaturedSelectionsSection } from '../components/FeaturedSelectionsSection'
 import { InstagramShowcaseSection } from '../components/InstagramShowcaseSection'
 import {
@@ -43,126 +41,8 @@ export function HomePage() {
     <>
       <SeoHead routeKey="home" />
 
-      {/* Full-Screen Cinematic Hero */}
-      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-brand-deep via-brand-primary to-brand-deep pt-24 pb-8 sm:pt-28 lg:min-h-[100svh] lg:pt-32 lg:pb-10">
-        {/* Desktop & Landscape Full-Bleed Hero Banner */}
-        <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
-            <ResponsivePicture
-              src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-              alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
-              width={BRAND_IMAGES.founderPortrait.width}
-              height={BRAND_IMAGES.founderPortrait.height}
-              sizes="100vw"
-              loading="eager"
-              decoding="sync"
-              className="msk-hero-media h-full w-full object-cover object-[center_20%]"
-              fetchPriority="high"
-            />
-          </ParallaxMedia>
-          <div className="hero-scrim-burgundy absolute inset-0" />
-        </div>
-
-        <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-          {/* Mobile & Portrait Tablet Uncropped Banner Frame */}
-          <div
-            className="msk-hero-stagger mb-6 overflow-hidden rounded-2xl border border-gold/45 bg-brand-deep/70 shadow-xl lg:hidden"
-            style={{ '--msk-hero-delay': '20ms' } as CSSProperties}
-          >
-            <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.08}>
-              <ResponsivePicture
-                src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-                alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
-                width={BRAND_IMAGES.founderPortrait.width}
-                height={BRAND_IMAGES.founderPortrait.height}
-                sizes="100vw"
-                loading="eager"
-                decoding="sync"
-                className="msk-hero-media aspect-[16/9] w-full object-cover object-top"
-                fetchPriority="high"
-              />
-            </ParallaxMedia>
-          </div>
-
-          <div className="max-w-3xl">
-            <div
-              className="msk-hero-stagger mb-5 inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-brand-deep/80 px-3.5 py-1.5 backdrop-blur-sm sm:mb-6 sm:gap-3 sm:px-4"
-              style={{ '--msk-hero-delay': '40ms' } as CSSProperties}
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
-              <span className="text-[10px] font-semibold tracking-[0.18em] text-gold-soft uppercase sm:text-[11px] sm:tracking-[0.22em]">
-                Melapalayam, Tirunelveli · Since {BRAND.establishedYear}
-              </span>
-            </div>
-
-            <h1
-              className="msk-hero-headline font-serif text-[2rem] leading-[1.08] font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(36,6,12,0.68)] sm:text-5xl lg:text-[4.25rem]"
-              style={{ '--msk-hero-delay': '120ms' } as CSSProperties}
-            >
-              MSK Shahul Bhai Biryani – <br className="hidden sm:block" />
-              <em className="text-gold italic">A Taste Worth Gathering For</em>
-            </h1>
-
-            <p
-              className="msk-hero-copy mt-4 max-w-xl text-sm leading-relaxed text-cream/95 drop-shadow-[0_1px_10px_rgba(36,6,12,0.68)] sm:mt-6 sm:text-lg"
-              style={{ '--msk-hero-delay': '210ms' } as CSSProperties}
-            >
-              {BRAND.heroSupporting}
-            </p>
-
-            <div
-              className="msk-hero-actions mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
-              style={{ '--msk-hero-delay': '290ms' } as CSSProperties}
-            >
-              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
-                <Link
-                  to="/menu/"
-                  className="msk-btn group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:min-h-[50px] sm:w-auto"
-                >
-                  <span>Explore Our Menu</span>
-                  <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
-                </Link>
-              </MagneticWrap>
-
-              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
-                <Link
-                  to="/catering/"
-                  className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-brand-secondary/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-primary sm:min-h-[50px] sm:w-auto"
-                >
-                  <span>Catering Enquiry</span>
-                </Link>
-              </MagneticWrap>
-
-              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
-                <Link
-                  to="/about/"
-                  className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-white/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:min-h-[50px] sm:w-auto"
-                >
-                  <MapPin className="h-4 w-4 text-brand-primary" />
-                  <span>Visit Us</span>
-                </Link>
-              </MagneticWrap>
-            </div>
-          </div>
-        </div>
-
-        <div
-          className="msk-hero-bar relative z-10 mx-auto mt-8 flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-gold/30 px-5 pt-5 text-[11px] tracking-[0.2em] text-cream/90 uppercase sm:px-8 lg:mt-12 lg:px-10"
-          style={{ '--msk-hero-delay': '380ms' } as CSSProperties}
-        >
-          <span className="hidden sm:inline">{BRAND.areaSummary}</span>
-          <a
-            href="#brand-intro"
-            className="mx-auto inline-flex items-center gap-2.5 text-gold-soft transition-colors hover:text-white sm:mx-0"
-          >
-            <span>Scroll to discover</span>
-            <ArrowDown className="animate-scroll-cue h-4 w-4" />
-          </a>
-          <span className="hidden md:inline">
-            Serving Since {BRAND.establishedYear} · Dine-In &amp; Catering
-          </span>
-        </div>
-      </section>
+      {/* Full-Screen Pinned 12-Screen Cinematic Scroll-Story Hero */}
+      <CinematicHeroStory />
 
       {/* Brand Introduction */}
       <section id="brand-intro" className="bg-cream py-20 sm:py-28">

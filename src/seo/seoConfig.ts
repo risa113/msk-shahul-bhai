@@ -233,6 +233,8 @@ function buildCateringServiceNode(pageUrl: string, idSuffix: string, name: strin
 const ROUTE_SEO_CONFIG: Record<RouteSeoKey, Omit<RouteSeoMeta, 'canonicalUrl' | 'ogImage' | 'preloadImage' | 'structuredData'> & {
   ogImagePath: string
   preloadHero?: boolean
+  preloadPath?: string
+  preloadWidths?: [number, number]
 }> = {
   home: {
     key: 'home',
@@ -244,6 +246,8 @@ const ROUTE_SEO_CONFIG: Record<RouteSeoKey, Omit<RouteSeoMeta, 'canonicalUrl' | 
     ogImagePath: BRAND_IMAGES.founderPortrait.path,
     ogImageAlt: 'Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem',
     preloadHero: true,
+    preloadPath: 'animations/msk-biryani/poster-hero.webp',
+    preloadWidths: [420, 720],
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },
   menu: {
@@ -431,14 +435,16 @@ export function getRouteSeo(key: RouteSeoKey): RouteSeoMeta {
     ogImageAlt: cfg.ogImageAlt,
     preloadImage: cfg.preloadHero
       ? (() => {
-          const webpFull = `${import.meta.env.BASE_URL}${cfg.ogImagePath}`
-          if (hasAvifVariant(cfg.ogImagePath)) {
+          const targetRel = cfg.preloadPath || cfg.ogImagePath
+          const webpFull = `${import.meta.env.BASE_URL}${targetRel}`
+          const [smW, fullW] = cfg.preloadWidths || [640, 1200]
+          if (hasAvifVariant(targetRel)) {
             const avifFull = webpFull.replace(/\.webp$/, '.avif')
             const avifSm = webpFull.replace(/\.webp$/, '-sm.avif')
-            const hasSm = hasSmallVariant(cfg.ogImagePath, 1024)
+            const hasSm = hasSmallVariant(targetRel, 1024)
             return {
               href: avifFull,
-              imageSrcSet: hasSm ? `${avifSm} 640w, ${avifFull} 1200w` : undefined,
+              imageSrcSet: hasSm ? `${avifSm} ${smW}w, ${avifFull} ${fullW}w` : undefined,
               imageSizes: hasSm ? '100vw' : undefined,
               type: 'image/avif',
             }
@@ -543,6 +549,20 @@ export function getRouteSitemapImages(key: RouteSeoKey): SitemapImageEntry[] {
   }
 
   if (key === 'home') {
+    add(
+      assetPathToSitemapEntry(
+        'animations/msk-biryani/poster-hero.webp',
+        'Traditional Copper Handi Biryani Hero Poster',
+        'Hammered copper biryani handi at MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli'
+      )
+    )
+    add(
+      assetPathToSitemapEntry(
+        'images/story/08-final-hero.webp',
+        'MSK Shahul Bhai Biryani Mutton and Chicken Platter Showcase',
+        'Signature Mutton Biryani and Chicken Biryani served on hammered brass platters at MSK Shahul Bhai Biryani'
+      )
+    )
     add(
       assetPathToSitemapEntry(
         BRAND_IMAGES.founderPortrait.path,

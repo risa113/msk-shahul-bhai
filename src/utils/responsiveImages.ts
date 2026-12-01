@@ -1,4 +1,13 @@
 const AVIF_BASENAMES = new Set([
+  'poster-hero.webp',
+  '01-closed-handi.webp',
+  '02-lid-opening.webp',
+  '03-steam-reveal.webp',
+  '04-mutton-macro.webp',
+  '05-signature-serving.webp',
+  '06-plated-mutton-biryani.webp',
+  '07-chicken-biryani.webp',
+  '08-final-hero.webp',
   'msk-shahul-bhai-biryani-founder.webp',
   'msk-shahul-bhai-biryani-tirunelveli-hero.webp',
   'msk-shahul-bhai-dum-mutton-biryani-tirunelveli.webp',
