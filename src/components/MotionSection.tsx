@@ -32,8 +32,8 @@ export function Reveal({
   delay = 0,
   variant = 'fade-up',
   once = false,
-  threshold = 0.06,
-  rootMargin = '0px 0px -1% 0px',
+  threshold = 0.04,
+  rootMargin = '0px 0px -6% 0px',
   as = 'div',
 }: RevealProps) {
   const { ref, state } = useRepeatInView<HTMLDivElement>({
@@ -89,7 +89,8 @@ export function ParallaxMedia({
 
 export function AnimatedDivider({ className = '' }: { className?: string }) {
   const { ref, state } = useRepeatInView<HTMLDivElement>({
-    threshold: 0.05,
+    threshold: 0.04,
+    rootMargin: '0px 0px -4% 0px',
     minIntersectHeight: 1,
   })
 

@@ -12,7 +12,11 @@ interface FeaturedSelectionsSectionProps {
 }
 
 function FeaturedDishCard({ dish, index }: { dish: MenuDish; index: number }) {
-  const cardView = useRepeatInView<HTMLDivElement>({ threshold: 0.06, minIntersectHeight: 36 })
+  const cardView = useRepeatInView<HTMLDivElement>({
+    threshold: 0.04,
+    rootMargin: '0px 0px -6% 0px',
+    minIntersectHeight: 20,
+  })
 
   return (
     <div ref={cardView.ref} data-fs-state={cardView.state} className="fs-section h-full">
@@ -60,7 +64,11 @@ function FeaturedDishCard({ dish, index }: { dish: MenuDish; index: number }) {
 }
 
 export function FeaturedSelectionsSection({ dishes }: FeaturedSelectionsSectionProps) {
-  const headerView = useRepeatInView<HTMLDivElement>({ threshold: 0.08, minIntersectHeight: 36 })
+  const headerView = useRepeatInView<HTMLDivElement>({
+    threshold: 0.04,
+    rootMargin: '0px 0px -6% 0px',
+    minIntersectHeight: 20,
+  })
 
   return (
     <section className="overflow-x-clip border-t border-gold/30 bg-cream-soft py-20 sm:py-28">

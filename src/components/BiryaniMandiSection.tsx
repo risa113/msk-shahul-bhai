@@ -6,9 +6,21 @@ import { AnimatedDivider, ParallaxMedia } from './MotionSection'
 import { ResponsivePicture } from './ResponsivePicture'
 
 export function BiryaniMandiSection() {
-  const headingView = useRepeatInView<HTMLDivElement>({ threshold: 0.08, minIntersectHeight: 36 })
-  const leftCardView = useRepeatInView<HTMLDivElement>({ threshold: 0.06, minIntersectHeight: 36 })
-  const rightCardView = useRepeatInView<HTMLDivElement>({ threshold: 0.06, minIntersectHeight: 36 })
+  const headingView = useRepeatInView<HTMLDivElement>({
+    threshold: 0.04,
+    rootMargin: '0px 0px -6% 0px',
+    minIntersectHeight: 20,
+  })
+  const leftCardView = useRepeatInView<HTMLDivElement>({
+    threshold: 0.04,
+    rootMargin: '0px 0px -6% 0px',
+    minIntersectHeight: 20,
+  })
+  const rightCardView = useRepeatInView<HTMLDivElement>({
+    threshold: 0.04,
+    rootMargin: '0px 0px -6% 0px',
+    minIntersectHeight: 20,
+  })
 
   return (
     <section className="overflow-x-clip border-t border-gold/30 bg-white py-16 sm:py-24">

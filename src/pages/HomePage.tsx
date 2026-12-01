@@ -69,7 +69,7 @@ export function HomePage() {
             className="msk-hero-stagger mb-6 overflow-hidden rounded-2xl border border-gold/45 bg-brand-deep/70 shadow-xl lg:hidden"
             style={{ '--msk-hero-delay': '20ms' } as CSSProperties}
           >
-            <ParallaxMedia translateY={10} scaleFrom={1} scaleTo={1.04}>
+            <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.08}>
               <ResponsivePicture
                 src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
                 alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"

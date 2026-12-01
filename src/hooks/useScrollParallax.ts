@@ -15,8 +15,8 @@ let rafId = 0
 
 function getResponsiveFactor(): number {
   const width = window.innerWidth || 1024
-  if (width < 768) return 0.38
-  if (width < 1024) return 0.65
+  if (width < 768) return 0.62
+  if (width < 1024) return 0.8
   return 1
 }
 

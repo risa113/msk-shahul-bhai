@@ -81,9 +81,9 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
 ) {
   const {
     once = false,
-    threshold = 0.01,
-    rootMargin = '0px 0px -2px 0px',
-    minIntersectHeight = 8,
+    threshold = 0.04,
+    rootMargin = '0px 0px -6% 0px',
+    minIntersectHeight = 20,
     disabled = false,
   } = options
 
