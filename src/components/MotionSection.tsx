@@ -1,11 +1,14 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useCallback, useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { useRepeatInView } from '../hooks/useRepeatInView'
+import { useScrollParallax } from '../hooks/useScrollParallax'
 
 export type RevealVariant =
   | 'fade-up'
+  | 'fade-down'
   | 'editorial'
   | 'mask-reveal'
   | 'image-curtain'
+  | 'scale-blur'
   | 'cta-scale'
   | 'slide-left'
   | 'slide-right'
@@ -29,8 +32,8 @@ export function Reveal({
   delay = 0,
   variant = 'fade-up',
   once = false,
-  threshold = 0.1,
-  rootMargin = '0px 0px -6% 0px',
+  threshold = 0.06,
+  rootMargin = '0px 0px -1% 0px',
   as = 'div',
 }: RevealProps) {
   const { ref, state } = useRepeatInView<HTMLDivElement>({
@@ -39,7 +42,8 @@ export function Reveal({
     rootMargin,
   })
 
-  const style = delay > 0 ? ({ '--msk-delay': `${Math.round(delay * 1000)}ms` } as CSSProperties) : undefined
+  const style =
+    delay > 0 ? ({ '--msk-delay': `${Math.round(delay * 1000)}ms` } as CSSProperties) : undefined
   const Tag = as
 
   return (
@@ -52,6 +56,95 @@ export function Reveal({
     >
       {children}
     </Tag>
+  )
+}
+
+interface ParallaxMediaProps {
+  children: ReactNode
+  className?: string
+  translateY?: number
+  scaleFrom?: number
+  scaleTo?: number
+}
+
+export function ParallaxMedia({
+  children,
+  className = '',
+  translateY = 16,
+  scaleFrom = 1,
+  scaleTo = 1.055,
+}: ParallaxMediaProps) {
+  const ref = useScrollParallax<HTMLDivElement>({
+    translateY,
+    scaleFrom,
+    scaleTo,
+  })
+
+  return (
+    <div ref={ref} className={`msk-parallax-frame h-full w-full ${className}`}>
+      {children}
+    </div>
+  )
+}
+
+export function AnimatedDivider({ className = '' }: { className?: string }) {
+  const { ref, state } = useRepeatInView<HTMLDivElement>({
+    threshold: 0.05,
+    minIntersectHeight: 1,
+  })
+
+  return (
+    <div
+      ref={ref}
+      data-motion={state}
+      aria-hidden="true"
+      className={`msk-divider h-px w-20 bg-gradient-to-r from-gold via-gold-soft to-transparent ${className}`}
+    />
+  )
+}
+
+export function MagneticWrap({
+  children,
+  className = 'inline-block',
+  strength = 4,
+}: {
+  children: ReactNode
+  className?: string
+  strength?: number
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+
+  const handlePointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== 'mouse') return
+      const el = wrapRef.current
+      if (!el) return
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+
+      const rect = el.getBoundingClientRect()
+      const relX = (e.clientX - rect.left) / rect.width - 0.5
+      const relY = (e.clientY - rect.top) / rect.height - 0.5
+      el.style.transform = `translate3d(${(relX * strength * 2).toFixed(2)}px, ${(relY * strength * 2).toFixed(2)}px, 0)`
+    },
+    [strength]
+  )
+
+  const handlePointerLeave = useCallback(() => {
+    const el = wrapRef.current
+    if (el) {
+      el.style.transform = 'translate3d(0px, 0px, 0)'
+    }
+  }, [])
+
+  return (
+    <div
+      ref={wrapRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`msk-magnetic ${className}`}
+    >
+      {children}
+    </div>
   )
 }
 

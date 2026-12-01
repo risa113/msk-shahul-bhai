@@ -2,7 +2,14 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppBrandIcon } from '../components/BrandIcons'
-import { Reveal, SectionHeading } from '../components/MotionSection'
+import {
+  AnimatedDivider,
+  MagneticWrap,
+  ParallaxMedia,
+  Reveal,
+  SectionHeading,
+} from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import { BRAND_IMAGES, CONTACT_LINES, SIGNATURE_SHOWCASE, assetUrl, buildWhatsAppUrl } from '../data/restaurant'
 import { getRouteSeo } from '../seo/seoConfig'
@@ -17,14 +24,19 @@ export function SignaturePage() {
       {/* Editorial Hero */}
       <section className="relative flex min-h-[46vh] items-end overflow-hidden bg-brand-deep pt-28 pb-12 sm:min-h-[56vh] sm:pt-44 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
-          <img
-            src={assetUrl(BRAND_IMAGES.dumMuttonBiryani.path)}
-            alt="Traditional copper handi filled with signature biryani at MSK Shahul Bhai Biryani Tirunelveli"
-            width={BRAND_IMAGES.dumMuttonBiryani.width}
-            height={BRAND_IMAGES.dumMuttonBiryani.height}
-            fetchPriority="high"
-            className="msk-hero-media h-full w-full object-cover"
-          />
+          <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.dumMuttonBiryani.path)}
+              alt="Traditional copper handi filled with signature biryani at MSK Shahul Bhai Biryani Tirunelveli"
+              width={BRAND_IMAGES.dumMuttonBiryani.width}
+              height={BRAND_IMAGES.dumMuttonBiryani.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="msk-hero-media h-full w-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 
@@ -55,19 +67,22 @@ export function SignaturePage() {
                 className="msk-card-hover group grid grid-cols-1 items-center gap-10 rounded-3xl border border-brand-primary/14 bg-white p-6 shadow-[0_14px_40px_-20px_rgba(63,9,19,0.18)] sm:p-10 lg:grid-cols-12"
               >
                 <Reveal
-                  variant="image-curtain"
+                  variant={isEven ? 'scale-blur' : 'image-curtain'}
                   className={`lg:col-span-7 ${isEven ? 'lg:order-2' : ''}`}
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-gold/40">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      width={item.imageWidth}
-                      height={item.imageHeight}
-                      className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[420px]"
-                    />
+                    <ParallaxMedia translateY={14} scaleFrom={1} scaleTo={1.05}>
+                      <ResponsivePicture
+                        src={item.image}
+                        alt={item.imageAlt}
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={item.imageWidth}
+                        height={item.imageHeight}
+                        className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[420px]"
+                      />
+                    </ParallaxMedia>
                     <span className="absolute top-4 left-4 rounded-full border border-gold/70 bg-brand-primary px-3.5 py-1 font-serif text-sm text-white shadow-sm">
                       {item.number}
                     </span>
@@ -75,7 +90,7 @@ export function SignaturePage() {
                 </Reveal>
 
                 <Reveal
-                  variant="editorial"
+                  variant={isEven ? 'slide-left' : 'slide-right'}
                   delay={0.08}
                   className={`lg:col-span-5 ${isEven ? 'lg:order-1' : ''}`}
                 >
@@ -88,6 +103,7 @@ export function SignaturePage() {
                   <p className="mt-4 text-sm leading-relaxed text-muted">
                     {item.description}
                   </p>
+                  <AnimatedDivider className="mt-4" />
                   <p className="mt-6 inline-block rounded-full border border-gold/60 bg-cream px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-brand-primary">
                     {item.confirmationNote}
                   </p>
@@ -116,27 +132,31 @@ export function SignaturePage() {
                 </div>
 
                 <div className="flex flex-wrap gap-3.5">
-                  <a
-                    href={buildWhatsAppUrl(
-                      CONTACT_LINES[0].rawDigits,
-                      'Hello MSK Shahul Bhai Biryani, what Signature dishes and Mandi Specials are available today?'
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-sm hover:bg-cream"
-                  >
-                    <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
-                    <span>Enquire on WhatsApp</span>
-                    <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-brand-primary" />
-                  </a>
+                  <MagneticWrap strength={4}>
+                    <a
+                      href={buildWhatsAppUrl(
+                        CONTACT_LINES[0].rawDigits,
+                        'Hello MSK Shahul Bhai Biryani, what Signature dishes and Mandi Specials are available today?'
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-sm hover:bg-cream"
+                    >
+                      <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
+                      <span>Enquire on WhatsApp</span>
+                      <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-brand-primary" />
+                    </a>
+                  </MagneticWrap>
 
-                  <Link
-                    to="/menu/"
-                    className="msk-btn group inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-brand-deep/75 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
-                  >
-                    <span>Explore Full Menu</span>
-                    <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
-                  </Link>
+                  <MagneticWrap strength={4}>
+                    <Link
+                      to="/menu/"
+                      className="msk-btn group inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-brand-deep/75 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
+                    >
+                      <span>Explore Full Menu</span>
+                      <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
+                    </Link>
+                  </MagneticWrap>
 
                   <Link
                     to="/menu/mandi/"

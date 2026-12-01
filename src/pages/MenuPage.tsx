@@ -1,6 +1,7 @@
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { MenuSection } from '../components/menu/MenuSection'
-import { SectionHeading } from '../components/MotionSection'
+import { ParallaxMedia, SectionHeading } from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import { BRAND_IMAGES, assetUrl } from '../data/restaurant'
 import { getRouteSeo } from '../seo/seoConfig'
@@ -15,14 +16,19 @@ export function MenuPage() {
       {/* Page Hero */}
       <section className="relative flex min-h-[44vh] items-end overflow-hidden bg-brand-deep pt-28 pb-12 sm:min-h-[52vh] sm:pt-44 sm:pb-16">
         <div className="pointer-events-none absolute inset-0">
-          <img
-            src={assetUrl(BRAND_IMAGES.chickenBiryani.path)}
-            alt="Aromatic Chicken Biryani topped with whole spices at MSK Shahul Bhai Biryani in Tirunelveli"
-            width={BRAND_IMAGES.chickenBiryani.width}
-            height={BRAND_IMAGES.chickenBiryani.height}
-            fetchPriority="high"
-            className="msk-hero-media h-full w-full object-cover"
-          />
+          <ParallaxMedia translateY={16} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.chickenBiryani.path)}
+              alt="Aromatic Chicken Biryani topped with whole spices at MSK Shahul Bhai Biryani in Tirunelveli"
+              width={BRAND_IMAGES.chickenBiryani.width}
+              height={BRAND_IMAGES.chickenBiryani.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="msk-hero-media h-full w-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 

@@ -3,7 +3,7 @@ import { ArrowUpRight, MoonStar, UtensilsCrossed } from 'lucide-react'
 import { MENU_DATA, type MenuCategoryId } from '../../data/menuData'
 import { BRAND, CONTACT_LINES, buildWhatsAppUrl } from '../../data/restaurant'
 import { WhatsAppBrandIcon } from '../BrandIcons'
-import { Reveal } from '../MotionSection'
+import { AnimatedDivider, MagneticWrap, Reveal } from '../MotionSection'
 import { AvailabilityBadge } from './AvailabilityBadge'
 import { MenuCategoryNavigation } from './MenuCategoryNavigation'
 import { MenuGrid, MenuMandiSpotlightLink } from './MenuGrid'
@@ -90,6 +90,7 @@ export function MenuSection() {
                       <p className="mt-3 text-sm leading-relaxed text-muted">
                         {category.description}
                       </p>
+                      <AnimatedDivider className="mt-4" />
                       {category.isEveningSpecial && (
                         <div className="mt-3">
                           <MenuMandiSpotlightLink />
@@ -125,19 +126,21 @@ export function MenuSection() {
                   WhatsApp for wedding catering and bulk biryani enquiries.
                 </p>
               </div>
-              <a
-                href={buildWhatsAppUrl(
-                  CONTACT_LINES[0].rawDigits,
-                  'Hello MSK Shahul Bhai Biryani, I would like to enquire about your menu.'
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="msk-btn group inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary sm:w-auto"
-              >
-                <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
-                <span>Enquire on WhatsApp</span>
-                <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
-              </a>
+              <MagneticWrap className="block w-full shrink-0 sm:inline-block sm:w-auto">
+                <a
+                  href={buildWhatsAppUrl(
+                    CONTACT_LINES[0].rawDigits,
+                    'Hello MSK Shahul Bhai Biryani, I would like to enquire about your menu.'
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="msk-btn group inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary sm:w-auto"
+                >
+                  <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
+                  <span>Enquire on WhatsApp</span>
+                  <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
+                </a>
+              </MagneticWrap>
             </div>
           </Reveal>
         </div>

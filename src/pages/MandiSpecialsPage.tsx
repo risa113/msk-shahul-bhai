@@ -3,7 +3,14 @@ import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppBrandIcon } from '../components/BrandIcons'
 import { MenuGrid } from '../components/menu/MenuGrid'
-import { Reveal, SectionHeading } from '../components/MotionSection'
+import {
+  AnimatedDivider,
+  MagneticWrap,
+  ParallaxMedia,
+  Reveal,
+  SectionHeading,
+} from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import { MENU_DATA } from '../data/menuData'
 import { BRAND, BRAND_IMAGES, CONTACT_LINES, assetUrl, buildWhatsAppUrl } from '../data/restaurant'
@@ -21,14 +28,19 @@ export function MandiSpecialsPage() {
       {/* Hero */}
       <section className="relative flex min-h-[44vh] items-end overflow-hidden bg-brand-deep pt-28 pb-12 sm:min-h-[54vh] sm:pt-44 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
-          <img
-            src={assetUrl(BRAND_IMAGES.alfahamMandi.path)}
-            alt="Alfaham Mandi served fresh from 6:30 PM at MSK Shahul Bhai Biryani in Tirunelveli"
-            width={BRAND_IMAGES.alfahamMandi.width}
-            height={BRAND_IMAGES.alfahamMandi.height}
-            fetchPriority="high"
-            className="msk-hero-media h-full w-full object-cover"
-          />
+          <ParallaxMedia translateY={16} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.alfahamMandi.path)}
+              alt="Alfaham Mandi served fresh from 6:30 PM at MSK Shahul Bhai Biryani in Tirunelveli"
+              width={BRAND_IMAGES.alfahamMandi.width}
+              height={BRAND_IMAGES.alfahamMandi.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="msk-hero-media h-full w-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 
@@ -65,22 +77,25 @@ export function MandiSpecialsPage() {
                   {mandiCategory.description} Guests visit MSK Shahul Bhai Biryani in Melapalayam in
                   person to order directly at the table alongside our full restaurant menu.
                 </p>
+                <AnimatedDivider className="mt-4 max-w-md" />
               </div>
 
               <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
-                <a
-                  href={buildWhatsAppUrl(
-                    CONTACT_LINES[0].rawDigits,
-                    'Hello MSK Shahul Bhai Biryani, I would like to confirm today’s evening Mandi Specials (6:30 PM onwards).'
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary lg:w-auto"
-                >
-                  <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
-                  <span>Check Evening Availability</span>
-                  <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
-                </a>
+                <MagneticWrap className="block w-full lg:inline-block lg:w-auto" strength={4}>
+                  <a
+                    href={buildWhatsAppUrl(
+                      CONTACT_LINES[0].rawDigits,
+                      'Hello MSK Shahul Bhai Biryani, I would like to confirm today’s evening Mandi Specials (6:30 PM onwards).'
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary lg:w-auto"
+                  >
+                    <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
+                    <span>Check Evening Availability</span>
+                    <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
+                  </a>
+                </MagneticWrap>
                 <a
                   href={CONTACT_LINES[0].telHref}
                   className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand-primary/25 bg-cream px-5 py-3 text-xs font-semibold tracking-[0.12em] text-brand-deep uppercase hover:border-brand-primary lg:w-auto"

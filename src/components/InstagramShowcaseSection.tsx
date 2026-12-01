@@ -7,7 +7,8 @@ import {
   buildWhatsAppUrl,
 } from '../data/restaurant'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from './BrandIcons'
-import { Reveal, SectionHeading } from './MotionSection'
+import { AnimatedDivider, MagneticWrap, Reveal, SectionHeading } from './MotionSection'
+import { ResponsivePicture } from './ResponsivePicture'
 
 const INSTAGRAM_HIGHLIGHTS = [
   {
@@ -81,6 +82,7 @@ export function InstagramShowcaseSection() {
               accentWord="On Instagram"
               description={`Stay connected with ${BRAND.instagramHandle} for freshly prepared biryani batches, evening Mandi moments from 6:30 PM onwards, and celebration catering across Melapalayam and Tirunelveli.`}
             />
+            <AnimatedDivider className="mt-5" />
           </Reveal>
 
           <Reveal variant="cta-scale" delay={0.08} className="shrink-0">
@@ -108,16 +110,18 @@ export function InstagramShowcaseSection() {
               </div>
 
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-                <a
-                  href={BRAND.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-white uppercase hover:bg-brand-secondary sm:w-auto"
-                >
-                  <InstagramBrandIcon className="h-4 w-4 text-gold-soft" />
-                  <span>Follow Page</span>
-                  <ArrowUpRight className="msk-arrow-diag h-3.5 w-3.5 text-gold-soft" />
-                </a>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto">
+                  <a
+                    href={BRAND.instagramUrl}
+                    target="_blank"
+                    rel="me noreferrer"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-white uppercase hover:bg-brand-secondary sm:w-auto"
+                  >
+                    <InstagramBrandIcon className="h-4 w-4 text-gold-soft" />
+                    <span>Follow Page</span>
+                    <ArrowUpRight className="msk-arrow-diag h-3.5 w-3.5 text-gold-soft" />
+                  </a>
+                </MagneticWrap>
                 <a
                   href={buildWhatsAppUrl(
                     CONTACT_LINES[0].rawDigits,
@@ -139,24 +143,25 @@ export function InstagramShowcaseSection() {
           {INSTAGRAM_HIGHLIGHTS.map((item, idx) => (
             <Reveal
               key={item.id}
-              variant="card-stagger"
-              delay={(idx % 3) * 0.06}
+              variant="scale-blur"
+              delay={(idx % 3) * 0.055}
               className="h-full"
             >
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="me noreferrer"
                 aria-label={`${item.title} on Instagram (${BRAND.instagramHandle})`}
                 className="msk-card-hover group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-brand-primary/15 bg-cream shadow-xs sm:aspect-square"
               >
-                <img
+                <ResponsivePicture
                   src={item.image}
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
                   width={item.width}
                   height={item.height}
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 16vw"
                   className={`msk-img-zoom h-full w-full object-cover ${item.objectPosition}`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/15 to-transparent transition-opacity duration-300 lg:opacity-80 lg:group-hover:opacity-100" />

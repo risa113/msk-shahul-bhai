@@ -14,6 +14,7 @@ import {
   toAbsoluteAssetUrl,
   toAbsoluteSiteUrl,
 } from './siteConfig'
+import { hasAvifVariant, hasSmallVariant } from '../utils/responsiveImages'
 
 export type RouteSeoKey =
   | 'home'
@@ -41,6 +42,8 @@ export interface RouteSeoMeta {
   ogImageAlt: string
   preloadImage?: {
     href: string
+    imageSrcSet?: string
+    imageSizes?: string
     type?: string
   }
   breadcrumbs: BreadcrumbItem[]
@@ -427,10 +430,24 @@ export function getRouteSeo(key: RouteSeoKey): RouteSeoMeta {
     ogImage,
     ogImageAlt: cfg.ogImageAlt,
     preloadImage: cfg.preloadHero
-      ? {
-          href: `${import.meta.env.BASE_URL}${cfg.ogImagePath}`,
-          type: 'image/webp',
-        }
+      ? (() => {
+          const webpFull = `${import.meta.env.BASE_URL}${cfg.ogImagePath}`
+          if (hasAvifVariant(cfg.ogImagePath)) {
+            const avifFull = webpFull.replace(/\.webp$/, '.avif')
+            const avifSm = webpFull.replace(/\.webp$/, '-sm.avif')
+            const hasSm = hasSmallVariant(cfg.ogImagePath, 1024)
+            return {
+              href: avifFull,
+              imageSrcSet: hasSm ? `${avifSm} 640w, ${avifFull} 1200w` : undefined,
+              imageSizes: hasSm ? '100vw' : undefined,
+              type: 'image/avif',
+            }
+          }
+          return {
+            href: webpFull,
+            type: 'image/webp',
+          }
+        })()
       : undefined,
     breadcrumbs: cfg.breadcrumbs,
     structuredData: {
@@ -473,8 +490,11 @@ export function renderSeoHeadTags(key: RouteSeoKey): string {
   ]
 
   if (seo.preloadImage) {
+    const srcSetAttr = seo.preloadImage.imageSrcSet
+      ? ` imagesrcset="${escapeHtmlAttr(seo.preloadImage.imageSrcSet)}" imagesizes="${escapeHtmlAttr(seo.preloadImage.imageSizes || '100vw')}"`
+      : ''
     tags.push(
-      `<link rel="preload" as="image" href="${escapeHtmlAttr(seo.preloadImage.href)}" type="${seo.preloadImage.type || 'image/webp'}" fetchpriority="high" />`
+      `<link rel="preload" as="image" href="${escapeHtmlAttr(seo.preloadImage.href)}" type="${seo.preloadImage.type || 'image/webp'}"${srcSetAttr} fetchpriority="high" />`
     )
   }
 

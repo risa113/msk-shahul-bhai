@@ -188,6 +188,17 @@ export function Footer() {
           </p>
           <p>{BRAND.orderingNotice}</p>
         </div>
+
+        <Reveal variant="fade-up" delay={0.08} threshold={0.01} rootMargin="0px">
+          <div className="mt-6 flex flex-col items-center justify-center border-t border-gold/15 pt-5 text-center">
+            <p className="font-sans text-xs tracking-[0.06em] text-cream/75">
+              Designed &amp; Developed by{' '}
+              <span className="font-serif text-[13px] font-semibold tracking-[0.04em] text-gold-soft">
+                TM Digital Marketing
+              </span>
+            </p>
+          </div>
+        </Reveal>
       </div>
     </footer>
   )

@@ -12,7 +12,14 @@ import { BiryaniMandiSection } from '../components/BiryaniMandiSection'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from '../components/BrandIcons'
 import { FeaturedSelectionsSection } from '../components/FeaturedSelectionsSection'
 import { InstagramShowcaseSection } from '../components/InstagramShowcaseSection'
-import { Reveal, SectionHeading } from '../components/MotionSection'
+import {
+  AnimatedDivider,
+  MagneticWrap,
+  ParallaxMedia,
+  Reveal,
+  SectionHeading,
+} from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import { MENU_DATA } from '../data/menuData'
 import {
@@ -40,14 +47,19 @@ export function HomePage() {
       <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-brand-deep via-brand-primary to-brand-deep pt-24 pb-8 sm:pt-28 lg:min-h-[100svh] lg:pt-32 lg:pb-10">
         {/* Desktop & Landscape Full-Bleed Hero Banner */}
         <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          <img
-            src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-            alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
-            width={BRAND_IMAGES.founderPortrait.width}
-            height={BRAND_IMAGES.founderPortrait.height}
-            className="msk-hero-media h-full w-full object-cover object-[center_20%]"
-            fetchPriority="high"
-          />
+          <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
+              alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
+              width={BRAND_IMAGES.founderPortrait.width}
+              height={BRAND_IMAGES.founderPortrait.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              className="msk-hero-media h-full w-full object-cover object-[center_20%]"
+              fetchPriority="high"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 
@@ -57,14 +69,19 @@ export function HomePage() {
             className="msk-hero-stagger mb-6 overflow-hidden rounded-2xl border border-gold/45 bg-brand-deep/70 shadow-xl lg:hidden"
             style={{ '--msk-hero-delay': '20ms' } as CSSProperties}
           >
-            <img
-              src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-              alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
-              width={BRAND_IMAGES.founderPortrait.width}
-              height={BRAND_IMAGES.founderPortrait.height}
-              className="msk-hero-media aspect-[16/9] w-full object-cover object-top"
-              fetchPriority="high"
-            />
+            <ParallaxMedia translateY={10} scaleFrom={1} scaleTo={1.04}>
+              <ResponsivePicture
+                src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
+                alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem"
+                width={BRAND_IMAGES.founderPortrait.width}
+                height={BRAND_IMAGES.founderPortrait.height}
+                sizes="100vw"
+                loading="eager"
+                decoding="sync"
+                className="msk-hero-media aspect-[16/9] w-full object-cover object-top"
+                fetchPriority="high"
+              />
+            </ParallaxMedia>
           </div>
 
           <div className="max-w-3xl">
@@ -97,28 +114,34 @@ export function HomePage() {
               className="msk-hero-actions mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
               style={{ '--msk-hero-delay': '290ms' } as CSSProperties}
             >
-              <Link
-                to="/menu/"
-                className="msk-btn group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:min-h-[50px] sm:w-auto"
-              >
-                <span>Explore Our Menu</span>
-                <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
-              </Link>
+              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+                <Link
+                  to="/menu/"
+                  className="msk-btn group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:min-h-[50px] sm:w-auto"
+                >
+                  <span>Explore Our Menu</span>
+                  <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
+                </Link>
+              </MagneticWrap>
 
-              <Link
-                to="/catering/"
-                className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-brand-secondary/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-primary sm:min-h-[50px] sm:w-auto"
-              >
-                <span>Catering Enquiry</span>
-              </Link>
+              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+                <Link
+                  to="/catering/"
+                  className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-brand-secondary/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-primary sm:min-h-[50px] sm:w-auto"
+                >
+                  <span>Catering Enquiry</span>
+                </Link>
+              </MagneticWrap>
 
-              <Link
-                to="/about/"
-                className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-white/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:min-h-[50px] sm:w-auto"
-              >
-                <MapPin className="h-4 w-4 text-brand-primary" />
-                <span>Visit Us</span>
-              </Link>
+              <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+                <Link
+                  to="/about/"
+                  className="msk-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-white/95 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:min-h-[50px] sm:w-auto"
+                >
+                  <MapPin className="h-4 w-4 text-brand-primary" />
+                  <span>Visit Us</span>
+                </Link>
+              </MagneticWrap>
             </div>
           </div>
         </div>
@@ -153,6 +176,7 @@ export function HomePage() {
                   accentWord={ABOUT_STORY.accentWord}
                   description={ABOUT_STORY.shortSummary}
                 />
+                <AnimatedDivider className="mt-5" />
               </Reveal>
 
               <Reveal variant="editorial" delay={0.08}>
@@ -197,34 +221,40 @@ export function HomePage() {
             </div>
 
             <div className="space-y-5 lg:col-span-6">
-              <Reveal variant="image-curtain" delay={0.06}>
+              <Reveal variant="slide-left" delay={0.06}>
                 <div className="msk-card-hover group overflow-hidden rounded-3xl border border-gold/40 bg-white p-2 shadow-[0_20px_50px_-24px_rgba(63,9,19,0.22)]">
                   <div className="overflow-hidden rounded-2xl">
-                    <img
-                      src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-                      alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani in Tirunelveli"
-                      loading="lazy"
-                      decoding="async"
-                      width={BRAND_IMAGES.founderPortrait.width}
-                      height={BRAND_IMAGES.founderPortrait.height}
-                      className="msk-img-zoom aspect-[16/9] w-full object-cover object-top"
-                    />
+                    <ParallaxMedia translateY={12} scaleFrom={1} scaleTo={1.045}>
+                      <ResponsivePicture
+                        src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
+                        alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani in Tirunelveli"
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={BRAND_IMAGES.founderPortrait.width}
+                        height={BRAND_IMAGES.founderPortrait.height}
+                        className="msk-img-zoom aspect-[16/9] w-full object-cover object-top"
+                      />
+                    </ParallaxMedia>
                   </div>
                 </div>
               </Reveal>
 
-              <Reveal variant="image-curtain" delay={0.14}>
+              <Reveal variant="scale-blur" delay={0.14}>
                 <div className="msk-card-hover group overflow-hidden rounded-3xl border border-gold/40 bg-white p-2 shadow-[0_20px_50px_-24px_rgba(63,9,19,0.22)]">
                   <div className="overflow-hidden rounded-2xl">
-                    <img
-                      src={assetUrl(BRAND_IMAGES.restaurantAmbience.path)}
-                      alt="Warm welcoming dining room inside MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli"
-                      loading="lazy"
-                      decoding="async"
-                      width={BRAND_IMAGES.restaurantAmbience.width}
-                      height={BRAND_IMAGES.restaurantAmbience.height}
-                      className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[420px]"
-                    />
+                    <ParallaxMedia translateY={16} scaleFrom={1} scaleTo={1.055}>
+                      <ResponsivePicture
+                        src={assetUrl(BRAND_IMAGES.restaurantAmbience.path)}
+                        alt="Warm welcoming dining room inside MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli"
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={BRAND_IMAGES.restaurantAmbience.width}
+                        height={BRAND_IMAGES.restaurantAmbience.height}
+                        className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[420px]"
+                      />
+                    </ParallaxMedia>
                   </div>
                   <div className="px-5 py-3.5 text-xs font-medium tracking-[0.14em] text-brand-primary uppercase">
                     Direct Restaurant Dining · Melapalayam, Tirunelveli
@@ -246,18 +276,21 @@ export function HomePage() {
       <section className="border-t border-gold/30 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <Reveal variant="image-curtain" className="lg:col-span-6">
+            <Reveal variant="scale-blur" className="lg:col-span-6">
               <div className="msk-card-hover group relative overflow-hidden rounded-3xl border border-gold/45 bg-cream p-2 shadow-sm">
                 <div className="relative overflow-hidden rounded-2xl">
-                  <img
-                    src={assetUrl(BRAND_IMAGES.dumMuttonBiryani.path)}
-                    alt="Signature biryani served hot in a traditional hammered copper handi at MSK Shahul Bhai Biryani"
-                    loading="lazy"
-                    decoding="async"
-                    width={BRAND_IMAGES.dumMuttonBiryani.width}
-                    height={BRAND_IMAGES.dumMuttonBiryani.height}
-                    className="msk-img-zoom aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-[450px]"
-                  />
+                  <ParallaxMedia translateY={16} scaleFrom={1} scaleTo={1.06}>
+                    <ResponsivePicture
+                      src={assetUrl(BRAND_IMAGES.dumMuttonBiryani.path)}
+                      alt="Signature biryani served hot in a traditional hammered copper handi at MSK Shahul Bhai Biryani"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={BRAND_IMAGES.dumMuttonBiryani.width}
+                      height={BRAND_IMAGES.dumMuttonBiryani.height}
+                      className="msk-img-zoom aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-[450px]"
+                    />
+                  </ParallaxMedia>
                   <span className="absolute top-4 left-4 rounded-full border border-gold/70 bg-brand-primary px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase shadow-sm">
                     Signature Category
                   </span>
@@ -273,16 +306,19 @@ export function HomePage() {
                   accentWord="In Every Handi"
                   description="Discover our evening Mandi Specials served from 6:30 PM onwards alongside our classic Biryani Collection, Ghee Rice, and aromatic spice-roasted Malabar Chukka."
                 />
+                <AnimatedDivider className="mt-5" />
               </Reveal>
 
               <Reveal variant="cta-scale" delay={0.14} className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to="/signature/"
-                  className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/50 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
-                >
-                  <span>Explore Signature Page</span>
-                  <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
-                </Link>
+                <MagneticWrap strength={4}>
+                  <Link
+                    to="/signature/"
+                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/50 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
+                  >
+                    <span>Explore Signature Page</span>
+                    <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
+                  </Link>
+                </MagneticWrap>
               </Reveal>
             </div>
           </div>
@@ -308,29 +344,34 @@ export function HomePage() {
                   bulk biryani orders in Melapalayam, connect directly with MSK Catering Service to
                   plan your event feast.
                 </p>
+                <AnimatedDivider className="mt-5 max-w-md" />
               </Reveal>
 
               <Reveal variant="cta-scale" delay={0.12} className="mt-8 flex flex-wrap gap-3.5">
-                <a
-                  href={buildWhatsAppUrl(
-                    CONTACT_LINES[0].rawDigits,
-                    'Hello MSK Shahul Bhai Biryani, I would like to enquire for catering.'
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream"
-                >
-                  <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
-                  <span>Enquire for Catering</span>
-                  <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-brand-primary" />
-                </a>
-                <Link
-                  to="/catering/"
-                  className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/60 bg-brand-deep/65 px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
-                >
-                  <span>Catering Services</span>
-                  <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
-                </Link>
+                <MagneticWrap strength={4}>
+                  <a
+                    href={buildWhatsAppUrl(
+                      CONTACT_LINES[0].rawDigits,
+                      'Hello MSK Shahul Bhai Biryani, I would like to enquire for catering.'
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream"
+                  >
+                    <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
+                    <span>Enquire for Catering</span>
+                    <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-brand-primary" />
+                  </a>
+                </MagneticWrap>
+                <MagneticWrap strength={4}>
+                  <Link
+                    to="/catering/"
+                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/60 bg-brand-deep/65 px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
+                  >
+                    <span>Catering Services</span>
+                    <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
+                  </Link>
+                </MagneticWrap>
                 <Link
                   to="/wedding-catering/"
                   className="msk-btn inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-transparent px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-gold-soft uppercase hover:border-gold hover:text-white"
@@ -340,18 +381,21 @@ export function HomePage() {
               </Reveal>
             </div>
 
-            <Reveal variant="slide-right" delay={0.1} className="lg:col-span-6">
+            <Reveal variant="image-curtain" delay={0.1} className="lg:col-span-6">
               <div className="msk-card-hover group overflow-hidden rounded-3xl border border-gold/50 bg-brand-deep/40 p-2 shadow-xl">
                 <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src={assetUrl(BRAND_IMAGES.weddingCatering.path)}
-                    alt="Copper handis of biryani prepared for wedding catering in Tirunelveli by MSK Catering Service"
-                    loading="lazy"
-                    decoding="async"
-                    width={BRAND_IMAGES.weddingCatering.width}
-                    height={BRAND_IMAGES.weddingCatering.height}
-                    className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[400px]"
-                  />
+                  <ParallaxMedia translateY={15} scaleFrom={1} scaleTo={1.055}>
+                    <ResponsivePicture
+                      src={assetUrl(BRAND_IMAGES.weddingCatering.path)}
+                      alt="Copper handis of biryani prepared for wedding catering in Tirunelveli by MSK Catering Service"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={BRAND_IMAGES.weddingCatering.width}
+                      height={BRAND_IMAGES.weddingCatering.height}
+                      className="msk-img-zoom aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-[400px]"
+                    />
+                  </ParallaxMedia>
                 </div>
               </div>
             </Reveal>
@@ -374,6 +418,7 @@ export function HomePage() {
                   accentWord="Tirunelveli"
                   description={BRAND.addressStatus}
                 />
+                <AnimatedDivider className="mt-5" />
               </Reveal>
 
               <Reveal variant="fade-up" delay={0.08}>
@@ -416,28 +461,32 @@ export function HomePage() {
               </Reveal>
 
               <Reveal variant="cta-scale" delay={0.14} className="mt-8 flex flex-wrap gap-3.5">
-                <a
-                  href={BRAND.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary sm:w-auto"
-                >
-                  <MapPin className="h-4 w-4 text-gold-soft" />
-                  <span>Get Directions</span>
-                  <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
-                </a>
-                <a
-                  href={buildWhatsAppUrl(
-                    CONTACT_LINES[0].rawDigits,
-                    'Hello MSK Shahul Bhai Biryani, I would like to enquire.'
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand-primary/30 bg-white px-5 py-3 text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:border-brand-primary sm:w-auto"
-                >
-                  <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
-                  <span>WhatsApp Us</span>
-                </a>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+                  <a
+                    href={BRAND.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary sm:w-auto"
+                  >
+                    <MapPin className="h-4 w-4 text-gold-soft" />
+                    <span>Get Directions</span>
+                    <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
+                  </a>
+                </MagneticWrap>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+                  <a
+                    href={buildWhatsAppUrl(
+                      CONTACT_LINES[0].rawDigits,
+                      'Hello MSK Shahul Bhai Biryani, I would like to enquire.'
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand-primary/30 bg-white px-5 py-3 text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:border-brand-primary sm:w-auto"
+                  >
+                    <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
+                    <span>WhatsApp Us</span>
+                  </a>
+                </MagneticWrap>
                 <Link
                   to="/about/"
                   className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand-primary/30 bg-white px-5 py-3 text-xs font-semibold tracking-[0.14em] text-ink uppercase hover:border-brand-primary hover:text-brand-primary sm:w-auto"

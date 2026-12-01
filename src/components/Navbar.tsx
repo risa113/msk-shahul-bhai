@@ -3,6 +3,7 @@ import { Menu, Phone, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { BRAND, CONTACT_LINES, NAV_ITEMS, buildWhatsAppUrl } from '../data/restaurant'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from './BrandIcons'
+import { MagneticWrap } from './MotionSection'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -104,13 +105,15 @@ export function Navbar() {
             <InstagramBrandIcon className="h-4 w-4" />
           </a>
 
-          <a
-            href={CONTACT_LINES[0].telHref}
-            className="msk-btn group hidden items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-2 text-xs font-semibold tracking-[0.12em] text-brand-deep uppercase shadow-sm hover:bg-cream sm:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5 text-brand-primary transition-transform duration-300 group-hover:-rotate-12" />
-            <span>Call Now</span>
-          </a>
+          <MagneticWrap strength={3.5} className="hidden sm:inline-block">
+            <a
+              href={CONTACT_LINES[0].telHref}
+              className="msk-btn group inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-2 text-xs font-semibold tracking-[0.12em] text-brand-deep uppercase shadow-sm hover:bg-cream"
+            >
+              <Phone className="h-3.5 w-3.5 text-brand-primary transition-transform duration-300 group-hover:-rotate-12" />
+              <span>Call Now</span>
+            </a>
+          </MagneticWrap>
 
           <button
             type="button"

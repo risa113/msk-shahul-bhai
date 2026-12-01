@@ -1,5 +1,6 @@
 import type { MenuDish } from '../../data/menuData'
 import { Reveal } from '../MotionSection'
+import { ResponsivePicture } from '../ResponsivePicture'
 import { AvailabilityBadge } from './AvailabilityBadge'
 
 interface MenuFoodCardProps {
@@ -10,8 +11,8 @@ interface MenuFoodCardProps {
 export function MenuFoodCard({ dish, index = 0 }: MenuFoodCardProps) {
   return (
     <Reveal
-      variant="card-stagger"
-      delay={Math.min(index % 4, 3) * 0.065}
+      variant="scale-blur"
+      delay={Math.min(index % 4, 3) * 0.055}
       className="h-full"
     >
       <article
@@ -22,13 +23,14 @@ export function MenuFoodCard({ dish, index = 0 }: MenuFoodCardProps) {
         }`}
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
-          <img
+          <ResponsivePicture
             src={dish.image}
             alt={dish.imageAlt}
             loading="lazy"
             decoding="async"
             width={dish.imageWidth}
             height={dish.imageHeight}
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
             className="msk-img-zoom h-full w-full object-cover"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-deep/30 via-transparent to-transparent" />

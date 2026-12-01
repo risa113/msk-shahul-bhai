@@ -2,7 +2,14 @@ import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-rea
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { InstagramBrandIcon, WhatsAppBrandIcon } from '../components/BrandIcons'
 import { InstagramShowcaseSection } from '../components/InstagramShowcaseSection'
-import { Reveal, SectionHeading } from '../components/MotionSection'
+import {
+  AnimatedDivider,
+  MagneticWrap,
+  ParallaxMedia,
+  Reveal,
+  SectionHeading,
+} from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import {
   ABOUT_STORY,
@@ -25,14 +32,19 @@ export function AboutVisitPage() {
       {/* Page Hero */}
       <section className="relative flex min-h-[44vh] items-end overflow-hidden bg-brand-deep pt-28 pb-12 sm:min-h-[54vh] sm:pt-44 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
-          <img
-            src={assetUrl(BRAND_IMAGES.restaurantAmbience.path)}
-            alt="Warm welcoming dining ambience at MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli"
-            width={BRAND_IMAGES.restaurantAmbience.width}
-            height={BRAND_IMAGES.restaurantAmbience.height}
-            fetchPriority="high"
-            className="msk-hero-media h-full w-full object-cover"
-          />
+          <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.restaurantAmbience.path)}
+              alt="Warm welcoming dining ambience at MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli"
+              width={BRAND_IMAGES.restaurantAmbience.width}
+              height={BRAND_IMAGES.restaurantAmbience.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="msk-hero-media h-full w-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 
@@ -57,18 +69,21 @@ export function AboutVisitPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5">
-              <Reveal variant="image-curtain">
+              <Reveal variant="scale-blur">
                 <div className="msk-card-hover group overflow-hidden rounded-3xl border border-gold/55 bg-white p-2 shadow-[0_18px_45px_-20px_rgba(63,9,19,0.18)]">
                   <div className="overflow-hidden rounded-2xl">
-                    <img
-                      src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
-                      alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani in Tirunelveli"
-                      loading="lazy"
-                      decoding="async"
-                      width={BRAND_IMAGES.founderPortrait.width}
-                      height={BRAND_IMAGES.founderPortrait.height}
-                      className="msk-img-zoom aspect-[16/9] w-full object-cover object-top"
-                    />
+                    <ParallaxMedia translateY={12} scaleFrom={1} scaleTo={1.05}>
+                      <ResponsivePicture
+                        src={assetUrl(BRAND_IMAGES.founderPortrait.path)}
+                        alt="Shahul Bhai, founder of MSK Shahul Bhai Biryani in Tirunelveli"
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={BRAND_IMAGES.founderPortrait.width}
+                        height={BRAND_IMAGES.founderPortrait.height}
+                        className="msk-img-zoom aspect-[16/9] w-full object-cover object-top"
+                      />
+                    </ParallaxMedia>
                   </div>
                 </div>
               </Reveal>
@@ -118,6 +133,7 @@ export function AboutVisitPage() {
                   title={ABOUT_STORY.title}
                   accentWord={ABOUT_STORY.accentWord}
                 />
+                <AnimatedDivider className="mt-5" />
               </Reveal>
 
               <Reveal variant="editorial" delay={0.06}>
@@ -205,22 +221,32 @@ export function AboutVisitPage() {
               accentWord="MSK Experience"
               description="Warm hospitality, whole spice craft, and freshly served biryani made to be shared at the table in Melapalayam, Tirunelveli."
             />
+            <AnimatedDivider className="mt-5" />
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {RESTAURANT_GALLERY.map((photo, idx) => (
-              <Reveal key={photo.id} as="figure" variant="card-stagger" delay={idx * 0.07} className="h-full">
+              <Reveal
+                key={photo.id}
+                as="figure"
+                variant={idx % 2 === 0 ? 'scale-blur' : 'card-stagger'}
+                delay={idx * 0.06}
+                className="h-full"
+              >
                 <div className="luxury-panel group h-full overflow-hidden">
                   <div className="aspect-[4/3] overflow-hidden bg-cream sm:aspect-auto sm:h-64">
-                    <img
-                      src={photo.image}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={photo.width}
-                      height={photo.height}
-                      className="msk-img-zoom h-full w-full object-cover"
-                    />
+                    <ParallaxMedia translateY={10} scaleFrom={1} scaleTo={1.045} className="h-full w-full">
+                      <ResponsivePicture
+                        src={photo.image}
+                        alt={photo.alt}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={photo.width}
+                        height={photo.height}
+                        className="msk-img-zoom h-full w-full object-cover"
+                      />
+                    </ParallaxMedia>
                   </div>
                   <figcaption className="p-5">
                     <h3 className="font-serif text-xl font-bold text-ink">{photo.title}</h3>
@@ -247,6 +273,7 @@ export function AboutVisitPage() {
               title="Location, Hours &"
               accentWord="Direct Lines"
             />
+            <AnimatedDivider className="mt-5" />
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -295,16 +322,18 @@ export function AboutVisitPage() {
                   </div>
                 </div>
 
-                <a
-                  href={BRAND.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="msk-btn group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
-                >
-                  <Navigation className="h-4 w-4 text-gold-soft" />
-                  <span>Get Directions on Google Maps</span>
-                  <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
-                </a>
+                <MagneticWrap className="mt-6 block w-full" strength={4}>
+                  <a
+                    href={BRAND.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
+                  >
+                    <Navigation className="h-4 w-4 text-gold-soft" />
+                    <span>Get Directions on Google Maps</span>
+                    <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
+                  </a>
+                </MagneticWrap>
               </div>
             </Reveal>
 

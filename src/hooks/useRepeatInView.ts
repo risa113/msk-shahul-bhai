@@ -30,7 +30,7 @@ function getPooledObserver(threshold: number, rootMargin: string): PooledObserve
   if (existing) return existing
 
   const handlers = new Map<Element, ObserverEntryHandler>()
-  const thresholds = threshold > 0 ? [0, threshold] : [0]
+  const thresholds = threshold > 0 ? [0, threshold, 0.15] : [0]
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -81,9 +81,9 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
 ) {
   const {
     once = false,
-    threshold = 0.08,
-    rootMargin = '0px 0px -2% 0px',
-    minIntersectHeight = 48,
+    threshold = 0.01,
+    rootMargin = '0px 0px -2px 0px',
+    minIntersectHeight = 8,
     disabled = false,
   } = options
 
@@ -120,11 +120,13 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
       }
 
       const targetHeight = entry.boundingClientRect.height
-      const smallTargetRatio = targetHeight <= 140 ? Math.max(threshold, 0.08) : threshold
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800
+      const smallTargetRatio = targetHeight <= 160 ? Math.min(0.05, threshold) : threshold
       const isEntering =
         entry.isIntersecting &&
         (entry.intersectionRatio >= smallTargetRatio ||
           entry.intersectionRect.height >= minIntersectHeight ||
+          entry.boundingClientRect.top < vh * 0.75 ||
           targetHeight === 0)
 
       if (isEntering) {

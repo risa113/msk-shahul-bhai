@@ -2,7 +2,14 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, Phone, UtensilsCrossed 
 import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppBrandIcon } from '../components/BrandIcons'
-import { Reveal, SectionHeading } from '../components/MotionSection'
+import {
+  AnimatedDivider,
+  MagneticWrap,
+  ParallaxMedia,
+  Reveal,
+  SectionHeading,
+} from '../components/MotionSection'
+import { ResponsivePicture } from '../components/ResponsivePicture'
 import { SeoHead } from '../components/SeoHead'
 import {
   BRAND,
@@ -63,14 +70,19 @@ export function WeddingCateringPage() {
       {/* Hero */}
       <section className="relative flex min-h-[46vh] items-end overflow-hidden bg-brand-deep pt-28 pb-12 sm:min-h-[58vh] sm:pt-44 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
-          <img
-            src={assetUrl(BRAND_IMAGES.marriageCatering.path)}
-            alt="Steaming copper biryani vessels arranged by MSK Catering Service for wedding catering in Tirunelveli"
-            width={BRAND_IMAGES.marriageCatering.width}
-            height={BRAND_IMAGES.marriageCatering.height}
-            fetchPriority="high"
-            className="msk-hero-media h-full w-full object-cover"
-          />
+          <ParallaxMedia translateY={18} scaleFrom={1} scaleTo={1.06} className="h-full w-full">
+            <ResponsivePicture
+              src={assetUrl(BRAND_IMAGES.marriageCatering.path)}
+              alt="Steaming copper biryani vessels arranged by MSK Catering Service for wedding catering in Tirunelveli"
+              width={BRAND_IMAGES.marriageCatering.width}
+              height={BRAND_IMAGES.marriageCatering.height}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="msk-hero-media h-full w-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="hero-scrim-burgundy absolute inset-0" />
         </div>
 
@@ -89,25 +101,29 @@ export function WeddingCateringPage() {
           />
 
           <div className="msk-hero-actions mt-8 flex flex-wrap gap-3 sm:gap-3.5">
-            <a
-              href={buildWhatsAppUrl(
-                CONTACT_LINES[0].rawDigits,
-                'Hello MSK Shahul Bhai Biryani, I would like to enquire about Wedding Catering / Bulk Biryani Orders.'
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:w-auto"
-            >
-              <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
-              <span>Enquire on WhatsApp</span>
-              <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
-            </a>
-            <Link
-              to="/catering/#catering-enquiry-form"
-              className="msk-btn inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-white/95 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:w-auto"
-            >
-              <span>Open Catering Enquiry Form</span>
-            </Link>
+            <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+              <a
+                href={buildWhatsAppUrl(
+                  CONTACT_LINES[0].rawDigits,
+                  'Hello MSK Shahul Bhai Biryani, I would like to enquire about Wedding Catering / Bulk Biryani Orders.'
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:w-auto"
+              >
+                <WhatsAppBrandIcon className="h-4 w-4 text-gold-soft" />
+                <span>Enquire on WhatsApp</span>
+                <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-gold-soft" />
+              </a>
+            </MagneticWrap>
+            <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
+              <Link
+                to="/catering/#catering-enquiry-form"
+                className="msk-btn inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-white/95 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:w-auto"
+              >
+                <span>Open Catering Enquiry Form</span>
+              </Link>
+            </MagneticWrap>
           </div>
         </div>
       </section>
@@ -122,6 +138,7 @@ export function WeddingCateringPage() {
               accentWord="Across Tirunelveli"
               description="Whether hosting an intimate home function in Melapalayam or coordinating a multi-family wedding celebration in Tirunelveli, our kitchen prepares traditional dishes rooted in consistent flavour."
             />
+            <AnimatedDivider className="mt-5" />
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -177,18 +194,27 @@ export function WeddingCateringPage() {
           {/* Event Photos */}
           <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
             {CATERING_GALLERY.map((photo, idx) => (
-              <Reveal key={photo.id} as="figure" variant="image-curtain" delay={idx * 0.08} className="h-full">
+              <Reveal
+                key={photo.id}
+                as="figure"
+                variant={idx === 1 ? 'scale-blur' : 'image-curtain'}
+                delay={idx * 0.08}
+                className="h-full"
+              >
                 <div className="luxury-panel group h-full overflow-hidden">
                   <div className="relative aspect-[16/10] overflow-hidden bg-cream sm:aspect-auto sm:h-64">
-                    <img
-                      src={photo.image}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={photo.width}
-                      height={photo.height}
-                      className="msk-img-zoom h-full w-full object-cover"
-                    />
+                    <ParallaxMedia translateY={12} scaleFrom={1} scaleTo={1.05} className="h-full w-full">
+                      <ResponsivePicture
+                        src={photo.image}
+                        alt={photo.alt}
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        loading="lazy"
+                        decoding="async"
+                        width={photo.width}
+                        height={photo.height}
+                        className="msk-img-zoom h-full w-full object-cover"
+                      />
+                    </ParallaxMedia>
                   </div>
                   <figcaption className="p-5">
                     <h3 className="font-serif text-2xl font-bold text-ink">{photo.title}</h3>

@@ -2,11 +2,13 @@ import { ArrowRight, MoonStar, UtensilsCrossed } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BRAND_IMAGES, assetUrl } from '../data/restaurant'
 import { useRepeatInView } from '../hooks/useRepeatInView'
+import { AnimatedDivider, ParallaxMedia } from './MotionSection'
+import { ResponsivePicture } from './ResponsivePicture'
 
 export function BiryaniMandiSection() {
-  const headingView = useRepeatInView<HTMLDivElement>({ threshold: 0.1, minIntersectHeight: 40 })
-  const leftCardView = useRepeatInView<HTMLElement>({ threshold: 0.08, minIntersectHeight: 48 })
-  const rightCardView = useRepeatInView<HTMLElement>({ threshold: 0.08, minIntersectHeight: 48 })
+  const headingView = useRepeatInView<HTMLDivElement>({ threshold: 0.08, minIntersectHeight: 36 })
+  const leftCardView = useRepeatInView<HTMLDivElement>({ threshold: 0.06, minIntersectHeight: 36 })
+  const rightCardView = useRepeatInView<HTMLDivElement>({ threshold: 0.06, minIntersectHeight: 36 })
 
   return (
     <section className="overflow-x-clip border-t border-gold/30 bg-white py-16 sm:py-24">
@@ -33,25 +35,29 @@ export function BiryaniMandiSection() {
             Visit MSK Shahul Bhai Biryani in person for morning-to-night biryani, gravies, and
             Malabar Chukka, or join us from 6:30 PM onwards for Arabian-style Mandi.
           </p>
+          <AnimatedDivider className="mt-5" />
         </div>
 
         {/* Two Feature Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Left Card: Biryani Collection */}
-          <div ref={leftCardView.ref as never} data-bm-state={leftCardView.state} className="bm-section">
+          <div ref={leftCardView.ref} data-bm-state={leftCardView.state} className="bm-section">
             <article className="bm-card bm-card-left luxury-panel group flex h-full flex-col justify-between overflow-hidden bg-cream-soft sm:flex-row">
               <div className="bm-card-media relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:w-52">
-                <div className="bm-card-img-reveal h-full w-full">
-                  <img
-                    src={assetUrl(BRAND_IMAGES.chickenBiryani.path)}
-                    alt="Chicken Biryani prepared with aromatic whole spices at MSK Shahul Bhai Biryani Tirunelveli"
-                    loading="lazy"
-                    decoding="async"
-                    width={BRAND_IMAGES.chickenBiryani.width}
-                    height={BRAND_IMAGES.chickenBiryani.height}
-                    className="bm-card-img h-full w-full object-cover"
-                  />
-                </div>
+                <ParallaxMedia translateY={8} scaleFrom={1} scaleTo={1.045}>
+                  <div className="bm-card-img-reveal h-full w-full">
+                    <ResponsivePicture
+                      src={assetUrl(BRAND_IMAGES.chickenBiryani.path)}
+                      alt="Chicken Biryani prepared with aromatic whole spices at MSK Shahul Bhai Biryani Tirunelveli"
+                      loading="lazy"
+                      decoding="async"
+                      width={BRAND_IMAGES.chickenBiryani.width}
+                      height={BRAND_IMAGES.chickenBiryani.height}
+                      sizes="(max-width: 640px) 92vw, 240px"
+                      className="bm-card-img h-full w-full object-cover"
+                    />
+                  </div>
+                </ParallaxMedia>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
@@ -80,20 +86,23 @@ export function BiryaniMandiSection() {
           </div>
 
           {/* Right Card: Arabian Mandi Specials */}
-          <div ref={rightCardView.ref as never} data-bm-state={rightCardView.state} className="bm-section">
+          <div ref={rightCardView.ref} data-bm-state={rightCardView.state} className="bm-section">
             <article className="bm-card bm-card-right luxury-panel group flex h-full flex-col justify-between overflow-hidden border-gold/60 bg-cream-soft sm:flex-row">
               <div className="bm-card-media relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:w-52">
-                <div className="bm-card-img-reveal h-full w-full">
-                  <img
-                    src={assetUrl(BRAND_IMAGES.alfahamMandi.path)}
-                    alt="Alfaham Mandi served fresh from 6:30 PM onwards at MSK Shahul Bhai Biryani Melapalayam"
-                    loading="lazy"
-                    decoding="async"
-                    width={BRAND_IMAGES.alfahamMandi.width}
-                    height={BRAND_IMAGES.alfahamMandi.height}
-                    className="bm-card-img h-full w-full object-cover"
-                  />
-                </div>
+                <ParallaxMedia translateY={8} scaleFrom={1} scaleTo={1.045}>
+                  <div className="bm-card-img-reveal h-full w-full">
+                    <ResponsivePicture
+                      src={assetUrl(BRAND_IMAGES.alfahamMandi.path)}
+                      alt="Alfaham Mandi served fresh from 6:30 PM onwards at MSK Shahul Bhai Biryani Melapalayam"
+                      loading="lazy"
+                      decoding="async"
+                      width={BRAND_IMAGES.alfahamMandi.width}
+                      height={BRAND_IMAGES.alfahamMandi.height}
+                      sizes="(max-width: 640px) 92vw, 240px"
+                      className="bm-card-img h-full w-full object-cover"
+                    />
+                  </div>
+                </ParallaxMedia>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
