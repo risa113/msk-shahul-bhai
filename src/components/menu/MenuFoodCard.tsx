@@ -47,11 +47,11 @@ export function MenuFoodCard({ dish, index = 0 }: MenuFoodCardProps) {
             <p className="text-[10px] font-semibold tracking-[0.2em] text-brand-secondary uppercase">
               {dish.categoryTitle}
             </p>
-            <h3 className="mt-1.5 font-serif text-xl leading-snug font-bold text-ink transition-colors duration-200 group-hover:text-brand-primary sm:text-2xl">
+            <h3 className="mt-1.5 font-serif text-xl leading-snug font-bold text-ink transition-colors duration-200 group-hover:text-brand-primary group-active:text-brand-primary sm:text-2xl">
               {dish.name}
             </h3>
           </div>
-          <div className="mt-4 h-px w-10 bg-gold/60 transition-[width] duration-300 group-hover:w-16" />
+          <div className="mt-4 h-px w-10 bg-gold/60 transition-[width] duration-300 group-hover:w-16 group-active:w-16" />
         </div>
       </article>
     </Reveal>

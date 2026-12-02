@@ -57,18 +57,18 @@ export function SignaturePage() {
       </section>
 
       {/* Editorial Feature Blocks */}
-      <section className="border-t border-gold/30 bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-8 lg:px-10">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-12 px-5 sm:space-y-16 sm:px-8 lg:px-10">
           {SIGNATURE_SHOWCASE.map((item, idx) => {
             const isEven = idx % 2 === 1
             return (
               <article
                 key={item.number}
-                className="msk-card-hover group grid grid-cols-1 items-center gap-10 rounded-3xl border border-brand-primary/14 bg-white p-6 shadow-[0_14px_40px_-20px_rgba(63,9,19,0.18)] sm:p-10 lg:grid-cols-12"
+                className="msk-card-hover group grid grid-cols-1 items-center gap-7 rounded-3xl border border-brand-primary/14 bg-white p-5 shadow-[0_14px_40px_-20px_rgba(63,9,19,0.18)] sm:gap-10 sm:p-10 lg:grid-cols-12"
               >
                 <Reveal
                   variant={isEven ? 'scale-blur' : 'image-curtain'}
-                  className={`lg:col-span-7 ${isEven ? 'lg:order-2' : ''}`}
+                  className={`min-w-0 lg:col-span-7 ${isEven ? 'lg:order-2' : ''}`}
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-gold/40">
                     <ParallaxMedia translateY={14} scaleFrom={1} scaleTo={1.05}>
@@ -132,7 +132,7 @@ export function SignaturePage() {
                 </div>
 
                 <div className="flex flex-wrap gap-3.5">
-                  <MagneticWrap strength={4}>
+                  <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
                     <a
                       href={buildWhatsAppUrl(
                         CONTACT_LINES[0].rawDigits,
@@ -140,7 +140,7 @@ export function SignaturePage() {
                       )}
                       target="_blank"
                       rel="noreferrer"
-                      className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-sm hover:bg-cream"
+                      className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-sm hover:bg-cream sm:w-auto"
                     >
                       <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
                       <span>Enquire on WhatsApp</span>
@@ -148,10 +148,10 @@ export function SignaturePage() {
                     </a>
                   </MagneticWrap>
 
-                  <MagneticWrap strength={4}>
+                  <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
                     <Link
                       to="/menu/"
-                      className="msk-btn group inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-brand-deep/75 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
+                      className="msk-btn group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/60 bg-brand-deep/75 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep sm:w-auto"
                     >
                       <span>Explore Full Menu</span>
                       <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
@@ -160,7 +160,7 @@ export function SignaturePage() {
 
                   <Link
                     to="/menu/mandi/"
-                    className="msk-btn inline-flex items-center gap-2 rounded-lg border border-gold/45 bg-transparent px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-gold-soft uppercase hover:border-gold hover:text-white"
+                    className="msk-btn inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/45 bg-transparent px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-gold-soft uppercase hover:border-gold hover:text-white sm:w-auto"
                   >
                     <span>Mandi Specials (6:30 PM)</span>
                   </Link>

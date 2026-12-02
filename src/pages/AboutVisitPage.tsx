@@ -65,7 +65,7 @@ export function AboutVisitPage() {
       </section>
 
       {/* About Us Section */}
-      <section id="story" className="border-t border-gold/30 bg-cream py-16 sm:py-24">
+      <section id="story" className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5">
@@ -212,7 +212,7 @@ export function AboutVisitPage() {
       </section>
 
       {/* Restaurant Gallery */}
-      <section className="border-t border-gold/30 bg-cream-soft py-16 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream-soft py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="mask-reveal">
             <SectionHeading
@@ -265,7 +265,7 @@ export function AboutVisitPage() {
       <InstagramShowcaseSection />
 
       {/* Visit Us, Maps, Contact & Hours */}
-      <section id="visit" className="border-t border-gold/30 bg-cream py-16 sm:py-24">
+      <section id="visit" className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="mask-reveal">
             <SectionHeading
@@ -278,10 +278,12 @@ export function AboutVisitPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Map & Hours */}
-            <Reveal variant="slide-left" className="lg:col-span-6">
+            <Reveal variant="slide-left" className="min-w-0 lg:col-span-6">
               <div className="flex h-full flex-col justify-between rounded-3xl border border-brand-primary/14 bg-white p-6 shadow-sm sm:p-8">
                 <div>
-                  <h3 className="font-serif text-3xl font-bold text-ink">{BRAND.areaSummary}</h3>
+                  <h3 className="font-serif text-2xl font-bold text-ink sm:text-3xl">
+                    {BRAND.areaSummary}
+                  </h3>
 
                   <div className="mt-6 space-y-4 text-xs leading-relaxed text-muted sm:text-sm">
                     <div className="flex items-start gap-3">
@@ -402,9 +404,9 @@ export function AboutVisitPage() {
 
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="msk-btn group flex items-center justify-between rounded-xl border border-gold/35 bg-brand-deep/65 px-4 py-3 text-xs text-white hover:border-gold hover:text-gold-soft"
+                    className="msk-btn group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-gold/35 bg-brand-deep/65 px-4 py-3 text-xs text-white hover:border-gold hover:text-gold-soft"
                   >
-                    <span className="inline-flex items-center gap-2 truncate">
+                    <span className="inline-flex min-w-0 flex-1 items-center gap-2">
                       <Mail className="h-4 w-4 shrink-0 text-gold" />
                       <span className="truncate">{BRAND.email}</span>
                     </span>

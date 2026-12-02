@@ -48,6 +48,7 @@ function registerWaitingSync(el: Element, checkFn: () => void): () => void {
   waitingSyncRegistry.set(el, checkFn)
   if (!fallbackListenersAttached) {
     window.addEventListener('scroll', scheduleWaitingSync, { passive: true })
+    window.addEventListener('touchmove', scheduleWaitingSync, { passive: true })
     window.addEventListener('resize', scheduleWaitingSync, { passive: true })
     fallbackListenersAttached = true
   }
@@ -55,6 +56,7 @@ function registerWaitingSync(el: Element, checkFn: () => void): () => void {
     waitingSyncRegistry.delete(el)
     if (waitingSyncRegistry.size === 0 && fallbackListenersAttached) {
       window.removeEventListener('scroll', scheduleWaitingSync)
+      window.removeEventListener('touchmove', scheduleWaitingSync)
       window.removeEventListener('resize', scheduleWaitingSync)
       fallbackListenersAttached = false
       if (fallbackRafId !== 0) {
@@ -146,6 +148,12 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     }
     mediaQuery.addEventListener?.('change', onMotionPrefChange)
 
+    const isTouchViewport = window.innerWidth < 1024
+    const effectiveRootMargin =
+      isTouchViewport && rootMargin.includes('-') ? '0px 0px 4% 0px' : rootMargin
+    const effectiveThreshold = isTouchViewport ? Math.min(threshold, 0.015) : threshold
+    const effectiveMinHeight = isTouchViewport ? Math.min(minIntersectHeight, 8) : minIntersectHeight
+
     const rect = el.getBoundingClientRect()
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800
     const initiallyVisible = rect.bottom > 0 && rect.top < viewportHeight * 1.05
@@ -169,7 +177,7 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
 
     const unregisterFallback = registerWaitingSync(el, checkRectFallback)
 
-    const unsubscribe = subscribeElement(el, threshold, rootMargin, (entry) => {
+    const unsubscribe = subscribeElement(el, effectiveThreshold, effectiveRootMargin, (entry) => {
       if (mediaQuery.matches) {
         setState('visible')
         return
@@ -180,7 +188,7 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
       const isEntering =
         entry.isIntersecting &&
         (entry.intersectionRatio > 0 ||
-          entry.intersectionRect.height >= minIntersectHeight ||
+          entry.intersectionRect.height >= effectiveMinHeight ||
           bRect.top < vh * 1.04 ||
           bRect.height === 0)
 
@@ -191,7 +199,7 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
           unsubscribe()
           unregisterFallback()
         }
-      } else if (!entry.isIntersecting && !once && (bRect.top > vh + 32 || bRect.bottom < -32)) {
+      } else if (!entry.isIntersecting && !once && (bRect.top > vh + 48 || bRect.bottom < -48)) {
         hasRevealedOnce = false
         setState('waiting')
       } else if (once && hasRevealedOnce) {

@@ -129,7 +129,7 @@ export function WeddingCateringPage() {
       </section>
 
       {/* Wedding & Bulk Focus */}
-      <section className="border-t border-gold/30 bg-cream py-16 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="mask-reveal">
             <SectionHeading

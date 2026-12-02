@@ -60,8 +60,8 @@ export function HomePage() {
               </Reveal>
 
               <Reveal variant="editorial" delay={0.08}>
-                <div className="msk-card-hover mt-8 flex flex-wrap items-center gap-5 rounded-2xl border border-gold/45 bg-white p-5 shadow-xs">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-cream p-1.5 ring-1 ring-gold/60">
+                <div className="msk-card-hover mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-gold/45 bg-white p-4 shadow-xs min-[360px]:gap-5 min-[360px]:p-5">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cream p-1.5 ring-1 ring-gold/60 min-[360px]:h-20 min-[360px]:w-20">
                     <img
                       src={BRAND.logoPath}
                       alt="Official MSK Catering Service crest logo"
@@ -190,10 +190,10 @@ export function HomePage() {
               </Reveal>
 
               <Reveal variant="cta-scale" delay={0.14} className="mt-8 flex flex-wrap gap-4">
-                <MagneticWrap strength={4}>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
                   <Link
                     to="/signature/"
-                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/50 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/50 bg-brand-primary px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm hover:bg-brand-secondary sm:w-auto"
                   >
                     <span>Explore Signature Page</span>
                     <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
@@ -228,7 +228,7 @@ export function HomePage() {
               </Reveal>
 
               <Reveal variant="cta-scale" delay={0.12} className="mt-8 flex flex-wrap gap-3.5">
-                <MagneticWrap strength={4}>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
                   <a
                     href={buildWhatsAppUrl(
                       CONTACT_LINES[0].rawDigits,
@@ -236,17 +236,17 @@ export function HomePage() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/70 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:w-auto"
                   >
                     <WhatsAppBrandIcon className="h-4 w-4 text-brand-primary" />
                     <span>Enquire for Catering</span>
                     <ArrowUpRight className="msk-arrow-diag h-4 w-4 text-brand-primary" />
                   </a>
                 </MagneticWrap>
-                <MagneticWrap strength={4}>
+                <MagneticWrap className="block w-full sm:inline-block sm:w-auto" strength={4}>
                   <Link
                     to="/catering/"
-                    className="msk-btn group inline-flex items-center gap-2.5 rounded-lg border border-gold/60 bg-brand-deep/65 px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep"
+                    className="msk-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-deep/65 px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-deep sm:w-auto"
                   >
                     <span>Catering Services</span>
                     <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
@@ -254,7 +254,7 @@ export function HomePage() {
                 </MagneticWrap>
                 <Link
                   to="/wedding-catering/"
-                  className="msk-btn inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-transparent px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-gold-soft uppercase hover:border-gold hover:text-white"
+                  className="msk-btn inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/40 bg-transparent px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-gold-soft uppercase hover:border-gold hover:text-white sm:w-auto"
                 >
                   <span>Wedding &amp; Bulk Orders</span>
                 </Link>

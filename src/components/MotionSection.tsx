@@ -142,6 +142,7 @@ export function MagneticWrap({
       ref={wrapRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
       className={`msk-magnetic ${className}`}
     >
       {children}

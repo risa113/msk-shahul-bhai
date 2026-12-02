@@ -37,9 +37,14 @@ function flushParallaxFrame() {
     const clamped = Math.max(0, Math.min(1, rawProgress))
     const centered = (clamped - 0.5) * 2
 
+    const maxTravel = Math.abs(target.translateY) * factor
     const py = centered * target.translateY * factor
+    const safeHeight = Math.max(rect.height, 140)
+    const minOverscanScale = 1 + (maxTravel * 2.15) / safeHeight
+    const scaleStart = Math.max(target.scaleFrom, minOverscanScale)
     const scaleDelta = (target.scaleTo - target.scaleFrom) * factor
-    const ps = target.scaleFrom + clamped * scaleDelta
+    const scaleEnd = Math.max(target.scaleTo, scaleStart + scaleDelta)
+    const ps = scaleStart + clamped * (scaleEnd - scaleStart)
 
     updates.push({
       el: target.el,

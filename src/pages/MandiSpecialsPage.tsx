@@ -61,7 +61,7 @@ export function MandiSpecialsPage() {
       </section>
 
       {/* Evening Schedule & Intro */}
-      <section className="border-t border-gold/30 bg-cream py-16 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="editorial">
             <div className="mb-12 grid grid-cols-1 gap-6 rounded-3xl border border-gold/60 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:items-center">

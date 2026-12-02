@@ -38,14 +38,14 @@ export function Navbar() {
           : 'border-b border-gold/20 bg-brand-primary/92 py-3 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 min-[360px]:gap-4 min-[360px]:px-5 sm:px-8 lg:px-10">
         <Link
           to="/"
-          className="msk-nav-brand group flex shrink-0 items-center gap-3 focus-visible:outline-2"
+          className="msk-nav-brand group flex min-w-0 shrink-0 items-center gap-2.5 min-[360px]:gap-3 focus-visible:outline-2"
           aria-label={`${BRAND.name} Home`}
         >
           <div
-            className={`flex h-12 w-12 items-center justify-center rounded-full bg-cream/95 p-1 ring-1 ring-gold/60 transition-transform duration-300 sm:h-13 sm:w-13 ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 p-1 ring-1 ring-gold/60 transition-transform duration-300 min-[360px]:h-12 min-[360px]:w-12 sm:h-13 sm:w-13 ${
               scrolled ? 'scale-[0.94] group-hover:scale-100' : 'group-hover:scale-[1.04]'
             }`}
           >
@@ -58,10 +58,10 @@ export function Navbar() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-serif text-base leading-tight font-semibold tracking-wide text-white sm:text-xl">
+            <span className="font-serif text-[15px] leading-tight font-semibold tracking-wide text-white min-[360px]:text-base sm:text-xl">
               MSK Shahul Bhai
             </span>
-            <span className="text-[9px] font-medium tracking-[0.16em] text-gold-soft uppercase sm:text-[10px] sm:tracking-[0.24em]">
+            <span className="text-[8.5px] font-medium tracking-[0.14em] text-gold-soft uppercase min-[360px]:text-[9px] min-[360px]:tracking-[0.16em] sm:text-[10px] sm:tracking-[0.24em]">
               Biryani &amp; Catering
             </span>
           </div>
@@ -129,6 +129,14 @@ export function Navbar() {
       </div>
 
       <div
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-x-0 top-full h-[100dvh] bg-brand-deep/45 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
+          mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      <div
         id="mobile-nav-drawer"
         aria-hidden={!mobileOpen}
         data-open={mobileOpen ? 'true' : 'false'}
@@ -140,10 +148,11 @@ export function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              onClick={() => setMobileOpen(false)}
               tabIndex={mobileOpen ? 0 : -1}
               style={{ '--msk-item-delay': `${40 + idx * 45}ms` } as CSSProperties}
               className={({ isActive }) =>
-                `msk-mobile-item flex items-center justify-between py-3.5 text-sm font-medium tracking-[0.14em] uppercase ${
+                `msk-mobile-item flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium tracking-[0.14em] uppercase active:bg-white/5 ${
                   isActive ? 'text-gold-soft' : 'text-white hover:text-gold-soft'
                 }`
               }

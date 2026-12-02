@@ -72,7 +72,7 @@ export function BiryaniMandiSection() {
                 </ParallaxMedia>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
                   <span className="bm-stagger bm-stagger-1 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.18em] text-brand-primary uppercase">
                     <UtensilsCrossed className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -88,10 +88,10 @@ export function BiryaniMandiSection() {
                 </div>
                 <Link
                   to="/menu/#category-biryani"
-                  className="bm-stagger bm-stagger-4 bm-cta-link mt-5 inline-flex items-center gap-2 self-start text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:text-brand-deep"
+                  className="bm-stagger bm-stagger-4 bm-cta-link group/link mt-5 inline-flex items-center gap-2 self-start py-1 text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:text-brand-deep"
                 >
                   <span>Explore Biryani Menu</span>
-                  <ArrowRight className="bm-cta-arrow h-4 w-4" />
+                  <ArrowRight className="bm-cta-arrow msk-arrow-right h-4 w-4" />
                 </Link>
               </div>
             </article>
@@ -117,7 +117,7 @@ export function BiryaniMandiSection() {
                 </ParallaxMedia>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
                   <span className="bm-stagger bm-stagger-1 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.18em] text-brand-primary uppercase">
                     <MoonStar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -133,10 +133,10 @@ export function BiryaniMandiSection() {
                 </div>
                 <Link
                   to="/menu/mandi/"
-                  className="bm-stagger bm-stagger-4 bm-cta-link mt-5 inline-flex items-center gap-2 self-start text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:text-brand-deep"
+                  className="bm-stagger bm-stagger-4 bm-cta-link group/link mt-5 inline-flex items-center gap-2 self-start py-1 text-xs font-semibold tracking-[0.14em] text-brand-primary uppercase hover:text-brand-deep"
                 >
                   <span>View Evening Mandi Page</span>
-                  <ArrowRight className="bm-cta-arrow h-4 w-4" />
+                  <ArrowRight className="bm-cta-arrow msk-arrow-right h-4 w-4" />
                 </Link>
               </div>
             </article>

@@ -554,26 +554,26 @@ export function CinematicHeroStory() {
         {/* Opening Editorial Intro (0% -> 16%, symmetrical two-column royal layout on desktop, centerpiece on mobile) */}
         <div
           ref={introOverlayRef}
-          className="pointer-events-auto absolute inset-x-0 top-[76px] bottom-4 z-20 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-2 pb-2 sm:bottom-6 sm:px-8 sm:pt-5 sm:pb-3 lg:px-10"
+          className="pointer-events-auto absolute inset-x-0 top-[68px] bottom-3 z-20 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-2 pb-2 min-[360px]:top-[76px] sm:bottom-6 sm:px-8 sm:pt-5 sm:pb-3 lg:px-10"
         >
-          <div className="my-auto grid w-full grid-cols-1 items-center gap-3.5 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="my-auto grid w-full grid-cols-1 items-center gap-3 min-[360px]:gap-3.5 sm:gap-6 lg:grid-cols-12 lg:gap-10">
             {/* Editorial Headline & Heritage Callout */}
             <div className="mx-auto max-w-xl text-center lg:col-span-5 lg:mx-0 lg:text-left">
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#3F0913]/85 px-3 py-1 backdrop-blur-md sm:mb-4 sm:gap-2.5 sm:px-3.5 sm:py-1.5">
+              <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-gold/55 bg-[#3F0913]/85 px-2.5 py-1 backdrop-blur-md min-[360px]:mb-2 min-[360px]:gap-2 min-[360px]:px-3 sm:mb-4 sm:gap-2.5 sm:px-3.5 sm:py-1.5 [@media(max-height:540px)]:hidden">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
-                <span className="font-royal text-[9px] font-semibold tracking-[0.22em] text-gold-soft uppercase sm:text-[11px]">
+                <span className="font-royal text-[8.5px] font-semibold tracking-[0.18em] text-gold-soft uppercase min-[360px]:text-[9px] min-[360px]:tracking-[0.22em] sm:text-[11px]">
                   THE ART OF BIRYANI · EST. {BRAND.establishedYear}
                 </span>
               </div>
 
-              <h1 className="font-serif text-[1.9rem] leading-[1.04] font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(32,4,9,0.75)] sm:text-5xl lg:text-[4.1rem]">
+              <h1 className="font-serif text-[1.6rem] leading-[1.04] font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(32,4,9,0.75)] min-[360px]:text-[1.9rem] sm:text-5xl lg:text-[4.1rem]">
                 MORE THAN{' '}
                 <em className="font-luxury msk-gold-foil inline-block whitespace-nowrap text-[1.15em] font-bold italic tracking-normal lg:block">
                   A Meal.
                 </em>
               </h1>
 
-              <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-cream/95 drop-shadow-[0_2px_12px_rgba(32,4,9,0.72)] sm:mt-4 sm:text-lg lg:mx-0">
+              <p className="mx-auto mt-1 max-w-md text-[11px] leading-relaxed text-cream/95 drop-shadow-[0_2px_12px_rgba(32,4,9,0.72)] min-[360px]:mt-1.5 min-[360px]:text-xs sm:mt-4 sm:text-lg lg:mx-0 [@media(max-height:520px)]:hidden">
                 A tradition of flavour, crafted with passion.
               </p>
 
@@ -592,14 +592,14 @@ export function CinematicHeroStory() {
 
             {/* Imperial Royal Shop Nameplate filling the opening burgundy canvas */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto w-full max-w-[350px] overflow-hidden rounded-[1.5rem] border border-gold/40 bg-gradient-to-br from-[#5D101E]/78 via-[#3B0812]/72 to-[#220308]/86 px-5 py-4 text-center shadow-[0_28px_72px_-16px_rgba(16,2,5,0.85)] backdrop-blur-md sm:max-w-[500px] sm:rounded-[2.1rem] sm:px-9 sm:py-7 lg:mr-0 lg:ml-auto lg:max-w-[575px] lg:py-8">
+              <div className="relative mx-auto w-full max-w-[296px] overflow-hidden rounded-[1.35rem] border border-gold/40 bg-gradient-to-br from-[#5D101E]/78 via-[#3B0812]/72 to-[#220308]/86 px-4 py-3.5 text-center shadow-[0_28px_72px_-16px_rgba(16,2,5,0.85)] backdrop-blur-md min-[360px]:max-w-[350px] min-[360px]:rounded-[1.5rem] min-[360px]:px-5 min-[360px]:py-4 sm:max-w-[500px] sm:rounded-[2.1rem] sm:px-9 sm:py-7 lg:mr-0 lg:ml-auto lg:max-w-[575px] lg:py-8">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(216,171,103,0.18),transparent_68%)]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-2 rounded-[1.15rem] border border-gold/22 sm:inset-3.5 sm:rounded-[1.6rem]"
+                  className="pointer-events-none absolute inset-2 rounded-[1rem] border border-gold/22 min-[360px]:rounded-[1.15rem] sm:inset-3.5 sm:rounded-[1.6rem]"
                 />
                 <span
                   aria-hidden="true"
@@ -618,8 +618,8 @@ export function CinematicHeroStory() {
                   className="pointer-events-none absolute right-3.5 bottom-3.5 h-1.5 w-1.5 rotate-45 bg-gold/75 sm:right-5 sm:bottom-5"
                 />
 
-                <div className="relative mx-auto flex items-center justify-center gap-3 sm:gap-4">
-                  <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold/70 sm:w-16" />
+                <div className="relative mx-auto flex items-center justify-center gap-2.5 min-[360px]:gap-3 sm:gap-4 [@media(max-height:520px)]:hidden">
+                  <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-gold/70 min-[360px]:w-10 sm:w-16" />
                   <div className="relative flex items-center justify-center">
                     <span
                       aria-hidden="true"
@@ -630,52 +630,52 @@ export function CinematicHeroStory() {
                       alt="MSK Shahul Bhai Biryani Royal Crest"
                       width={56}
                       height={70}
-                      className="relative h-9 w-auto rounded-full object-contain drop-shadow-[0_4px_14px_rgba(24,3,7,0.7)] sm:h-14"
+                      className="relative h-8 w-auto rounded-full object-contain drop-shadow-[0_4px_14px_rgba(24,3,7,0.7)] min-[360px]:h-9 sm:h-14"
                     />
                   </div>
-                  <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold/70 sm:w-16" />
+                  <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-gold/70 min-[360px]:w-10 sm:w-16" />
                 </div>
 
-                <p className="font-royal relative mt-1.5 text-[8px] font-semibold tracking-[0.38em] text-gold-soft/90 uppercase sm:mt-3 sm:text-[11px]">
+                <p className="font-royal relative mt-1 text-[7.5px] font-semibold tracking-[0.28em] text-gold-soft/90 uppercase min-[360px]:mt-1.5 min-[360px]:text-[8px] min-[360px]:tracking-[0.38em] sm:mt-3 sm:text-[11px]">
                   ROYAL DUM HERITAGE · EST. {BRAND.establishedYear}
                 </p>
 
                 <div className="relative mt-1 sm:mt-2.5">
-                  <span className="font-royal block text-[10px] font-bold tracking-[0.54em] text-gold-soft sm:text-sm">
+                  <span className="font-royal block text-[9px] font-bold tracking-[0.46em] text-gold-soft min-[360px]:text-[10px] min-[360px]:tracking-[0.54em] sm:text-sm">
                     M · S · K
                   </span>
-                  <span className="font-luxury msk-gold-foil mt-0.5 block px-1 text-[2.45rem] leading-[0.95] font-bold italic tracking-[0.01em] sm:text-[3.85rem] lg:text-[4.35rem]">
+                  <span className="font-luxury msk-gold-foil mt-0.5 block px-1 text-[2rem] leading-[0.95] font-bold italic tracking-[0.01em] min-[360px]:text-[2.45rem] sm:text-[3.85rem] lg:text-[4.35rem]">
                     Shahul Bhai
                   </span>
-                  <span className="font-royal mt-0.5 block text-[1.2rem] font-extrabold tracking-[0.36em] text-white drop-shadow-[0_4px_14px_rgba(20,3,6,0.75)] sm:mt-1 sm:text-[1.95rem] lg:text-[2.2rem]">
+                  <span className="font-royal mt-0.5 block text-[1.05rem] font-extrabold tracking-[0.28em] text-white drop-shadow-[0_4px_14px_rgba(20,3,6,0.75)] min-[360px]:text-[1.2rem] min-[360px]:tracking-[0.36em] sm:mt-1 sm:text-[1.95rem] lg:text-[2.2rem]">
                     BIRYANI
                   </span>
                 </div>
 
-                <div className="relative mx-auto my-2 flex max-w-xs items-center justify-center gap-2.5 sm:my-3.5">
+                <div className="relative mx-auto my-1.5 flex max-w-xs items-center justify-center gap-2 min-[360px]:my-2 min-[360px]:gap-2.5 sm:my-3.5 [@media(max-height:520px)]:hidden">
                   <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold/55 to-gold/80" />
-                  <span className="font-royal text-[8px] font-semibold tracking-[0.26em] text-gold uppercase sm:text-[9px]">
+                  <span className="font-royal text-[7.5px] font-semibold tracking-[0.22em] text-gold uppercase min-[360px]:text-[8px] min-[360px]:tracking-[0.26em] sm:text-[9px]">
                     BIRYANI &amp; CATERING
                   </span>
                   <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold/55 to-gold/80" />
                 </div>
 
-                <p className="font-luxury relative text-[14px] leading-snug font-semibold italic tracking-wide text-cream/95 sm:text-xl">
+                <p className="font-luxury relative text-[13px] leading-snug font-semibold italic tracking-wide text-cream/95 min-[360px]:text-[14px] sm:text-xl">
                   &ldquo;{BRAND.heritageTagline}&rdquo;
                 </p>
 
-                <p className="relative mt-1 text-[8px] font-semibold tracking-[0.24em] text-gold/85 uppercase sm:mt-2 sm:text-[10px]">
+                <p className="relative mt-0.5 text-[7.5px] font-semibold tracking-[0.2em] text-gold/85 uppercase min-[360px]:mt-1 min-[360px]:text-[8px] min-[360px]:tracking-[0.24em] sm:mt-2 sm:text-[10px]">
                   {BRAND.locality} · {BRAND.city}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-2 pb-1 sm:flex-row sm:gap-2.5 sm:pb-2 sm:pr-44">
+          <div className="flex flex-col items-center justify-between gap-1.5 pr-11 pb-0.5 min-[360px]:gap-2 min-[360px]:pr-0 min-[360px]:pb-1 sm:flex-row sm:gap-2.5 sm:pr-44 sm:pb-2">
             <span className="hidden text-[10px] font-semibold tracking-[0.22em] text-cream/75 uppercase sm:inline">
               Melapalayam, Tirunelveli · Authentic Dum Handi
             </span>
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-[#3F0913]/85 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-gold-soft uppercase backdrop-blur-md sm:py-2 sm:text-[11px]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-[#3F0913]/85 px-3 py-1 text-[8.5px] font-semibold tracking-[0.14em] text-gold-soft uppercase backdrop-blur-md min-[360px]:gap-2.5 min-[360px]:px-4 min-[360px]:py-1.5 min-[360px]:text-[10px] min-[360px]:tracking-[0.2em] sm:py-2 sm:text-[11px]">
               <span>SCROLL TO EXPERIENCE</span>
               <ChevronDown className="animate-scroll-cue h-3.5 w-3.5 text-gold" />
             </div>
@@ -685,7 +685,7 @@ export function CinematicHeroStory() {
                 e.preventDefault()
                 document.getElementById('brand-intro')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className="text-[10px] font-semibold tracking-[0.18em] text-cream/80 underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold-soft"
+              className="text-[9.5px] font-semibold tracking-[0.14em] text-cream/80 underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold-soft min-[360px]:text-[10px] min-[360px]:tracking-[0.16em]"
             >
               Skip to Kitchen Story
             </a>
@@ -709,23 +709,23 @@ export function CinematicHeroStory() {
         <div
           ref={finalOverlayRef}
           style={{ opacity: 0, pointerEvents: 'none' }}
-          className="absolute inset-x-0 top-[76px] bottom-5 z-20 mx-auto flex max-w-7xl flex-col justify-between px-5 pt-2 pb-1 sm:px-8 lg:justify-end lg:px-10"
+          className="absolute inset-x-0 top-[70px] bottom-4 z-20 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-2 pb-1 min-[360px]:top-[76px] min-[360px]:bottom-5 min-[360px]:px-5 sm:px-8 lg:justify-end lg:px-10"
         >
           {/* Mobile Portrait Top Heading (sits in upper dark space above uncropped banner) */}
           <div className="mx-auto hidden max-w-md text-center portrait:block">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#3F0913]/85 px-3 py-1 backdrop-blur-md">
+            <div className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#3F0913]/85 px-3 py-1 backdrop-blur-md min-[360px]:mb-2">
               <img
                 src={BRAND.logoPath}
                 alt="MSK Shahul Bhai Biryani emblem"
                 width={24}
                 height={30}
-                className="h-5 w-auto rounded-full object-contain"
+                className="h-4 w-auto rounded-full object-contain min-[360px]:h-5"
               />
-              <span className="font-royal text-[9px] font-bold tracking-[0.18em] text-gold-soft uppercase">
+              <span className="font-royal text-[8.5px] font-bold tracking-[0.16em] text-gold-soft uppercase min-[360px]:text-[9px] min-[360px]:tracking-[0.18em]">
                 MSK SHAHUL BHAI BIRYANI
               </span>
             </div>
-            <h2 className="font-serif text-[1.45rem] leading-[1.1] font-extrabold text-white drop-shadow-[0_4px_16px_rgba(26,4,8,0.9)]">
+            <h2 className="font-serif text-[1.25rem] leading-[1.1] font-extrabold text-white drop-shadow-[0_4px_16px_rgba(26,4,8,0.9)] min-[360px]:text-[1.45rem] sm:text-2xl">
               THE TASTE THAT BRINGS{' '}
               <em className="font-luxury msk-gold-foil text-[1.12em] font-bold italic">
                 Everyone Together.
@@ -734,23 +734,23 @@ export function CinematicHeroStory() {
           </div>
 
           {/* Bottom Dock Actions (positioned cleanly below artwork on both desktop & mobile) */}
-          <div className="mr-14 flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-gold/30 bg-[#2B060D]/84 px-3.5 py-2.5 backdrop-blur-md sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
-            <div className="flex w-full flex-wrap items-center justify-center gap-2.5 sm:w-auto sm:justify-start">
+          <div className="mr-12 flex flex-col items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-[#2B060D]/84 px-3 py-2.5 backdrop-blur-md min-[360px]:mr-14 min-[360px]:gap-2.5 min-[360px]:px-3.5 sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
+            <div className="flex w-full flex-wrap items-center justify-center gap-2 min-[360px]:gap-2.5 sm:w-auto sm:justify-start">
               <MagneticWrap className="flex-1 sm:flex-initial" strength={3.5}>
                 <Link
                   to="/menu/"
-                  className="msk-btn group inline-flex min-h-[42px] w-full items-center justify-center gap-2.5 rounded-lg border border-gold/65 bg-brand-primary px-5 py-2 text-[11px] font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-brand-secondary sm:w-auto"
+                  className="msk-btn group inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-gold/65 bg-brand-primary px-3.5 py-2 text-[10px] font-semibold tracking-[0.12em] text-white uppercase shadow-md hover:bg-brand-secondary min-[360px]:gap-2.5 min-[360px]:px-5 min-[360px]:text-[11px] min-[360px]:tracking-[0.14em] sm:w-auto"
                 >
                   <span>EXPLORE OUR MENU</span>
-                  <ArrowRight className="msk-arrow-right h-3.5 w-3.5 text-gold-soft" />
+                  <ArrowRight className="msk-arrow-right h-3.5 w-3.5 shrink-0 text-gold-soft" />
                 </Link>
               </MagneticWrap>
               <MagneticWrap className="flex-1 sm:flex-initial" strength={3.5}>
                 <Link
                   to="/about/#visit"
-                  className="msk-btn inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-gold/55 bg-white/95 px-5 py-2 text-[11px] font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md hover:bg-cream sm:w-auto"
+                  className="msk-btn inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-gold/55 bg-white/95 px-3.5 py-2 text-[10px] font-semibold tracking-[0.12em] text-brand-deep uppercase shadow-md hover:bg-cream min-[360px]:px-5 min-[360px]:text-[11px] min-[360px]:tracking-[0.14em] sm:w-auto"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-brand-primary" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-primary" />
                   <span>CONTACT US</span>
                 </Link>
               </MagneticWrap>
@@ -758,10 +758,14 @@ export function CinematicHeroStory() {
 
             <a
               href="#brand-intro"
-              className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-gold-soft uppercase transition-colors hover:text-white"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('brand-intro')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="inline-flex items-center gap-2 text-center text-[10px] font-semibold tracking-[0.12em] text-gold-soft uppercase transition-colors hover:text-white min-[360px]:tracking-[0.16em] sm:tracking-[0.18em]"
             >
               <span>Explore Full Kitchen Story</span>
-              <ArrowDown className="animate-scroll-cue h-3.5 w-3.5" />
+              <ArrowDown className="animate-scroll-cue h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>

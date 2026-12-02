@@ -36,7 +36,7 @@ export function MenuSection() {
       <section
         id="menu-catalogue"
         aria-live="polite"
-        className="bg-cream py-14 sm:py-20"
+        className="overflow-x-clip bg-cream py-14 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="fade-up">

@@ -219,7 +219,7 @@ export function CateringPage() {
       </section>
 
       {/* Catering Services Grid */}
-      <section className="border-t border-gold/30 bg-cream py-16 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="mask-reveal">
             <SectionHeading
@@ -273,7 +273,7 @@ export function CateringPage() {
               </p>
               <Link
                 to="/wedding-catering/"
-                className="msk-btn group inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary"
+                className="msk-btn group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand-secondary sm:w-auto"
               >
                 <span>Wedding Catering Guide</span>
                 <ArrowRight className="msk-arrow-right h-4 w-4 text-gold-soft" />
@@ -284,7 +284,7 @@ export function CateringPage() {
       </section>
 
       {/* Event Food Gallery */}
-      <section className="border-t border-gold/30 bg-cream-soft py-16 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream-soft py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal variant="mask-reveal">
             <SectionHeading
@@ -336,7 +336,7 @@ export function CateringPage() {
       {/* WhatsApp Enquiry Builder */}
       <section
         id="catering-enquiry-form"
-        className="border-t border-gold/35 bg-gradient-to-br from-cream via-cream to-brand-primary/[0.08] py-16 sm:py-24"
+        className="overflow-x-clip border-t border-gold/35 bg-gradient-to-br from-cream via-cream to-brand-primary/[0.08] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
@@ -379,7 +379,7 @@ export function CateringPage() {
                 className="space-y-5 rounded-3xl border border-gold/45 bg-white p-6 shadow-[0_20px_50px_-24px_rgba(63,9,19,0.18)] sm:p-8"
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="customer-name"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -393,10 +393,10 @@ export function CateringPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full name"
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="customer-phone"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -410,13 +410,13 @@ export function CateringPage() {
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="customer-email"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -429,10 +429,10 @@ export function CateringPage() {
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="guest-count"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -445,7 +445,7 @@ export function CateringPage() {
                       value={guestCount}
                       onChange={(e) => setGuestCount(e.target.value)}
                       placeholder="e.g. 150 guests"
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -461,7 +461,7 @@ export function CateringPage() {
                     id="occasion-type"
                     value={occasion}
                     onChange={(e) => setOccasion(e.target.value)}
-                    className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    className="w-full min-w-0 rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                   >
                     {CATERING_CATEGORIES.map((item) => (
                       <option key={item.id} value={item.title} className="bg-white text-ink">
@@ -472,7 +472,7 @@ export function CateringPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="event-date"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -484,10 +484,10 @@ export function CateringPage() {
                       type="date"
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full min-w-0 appearance-none rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="event-venue"
                       className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-brand-primary uppercase"
@@ -500,7 +500,7 @@ export function CateringPage() {
                       value={venue}
                       onChange={(e) => setVenue(e.target.value)}
                       placeholder="Melapalayam, Tirunelveli, hall or locality"
-                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                      className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -518,7 +518,7 @@ export function CateringPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share your occasion details or questions for our team"
-                    className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-sm text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none"
+                    className="w-full rounded-lg border border-brand-primary/25 bg-cream-soft px-4 py-3 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-brand-primary focus:ring-2 focus:ring-gold/50 focus:outline-none sm:text-sm"
                   />
                 </div>
 

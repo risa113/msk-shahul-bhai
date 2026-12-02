@@ -123,7 +123,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="group inline-flex items-center gap-2 transition-colors hover:text-gold-soft"
+                  className="group inline-flex max-w-full min-w-0 items-center gap-2 transition-colors hover:text-gold-soft"
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0 text-gold" />
                   <span className="truncate">{BRAND.email}</span>
