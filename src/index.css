@@ -15,6 +15,8 @@
 
 @theme {
   --font-serif: "Playfair Display", Georgia, serif;
+  --font-royal: "Cinzel", Georgia, serif;
+  --font-luxury: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
   --color-brand-primary: #6E1423;
@@ -1110,6 +1112,47 @@ textarea:focus-visible {
   }
 }
 
+/* Luxury Royal Display Typography & Foil Treatments */
+.font-royal {
+  font-family: var(--font-royal);
+}
+
+.font-luxury {
+  font-family: var(--font-luxury);
+}
+
+.msk-gold-foil {
+  color: #f2dfc2;
+  background-image: linear-gradient(
+    135deg,
+    #fff7e2 0%,
+    #f2dfc2 24%,
+    #d8ab67 48%,
+    #fff1c9 72%,
+    #b68036 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(24, 3, 7, 0.58));
+}
+
+@keyframes mskCrestAura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+.msk-crest-aura {
+  animation: mskCrestAura 4.2s ease-in-out infinite;
+}
+
 /* Accessibility: complete override for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .msk-hero-media,
@@ -1121,6 +1164,7 @@ textarea:focus-visible {
   .msk-nav-brand,
   .msk-page-enter,
   .msk-whatsapp-float,
+  .msk-crest-aura,
   .animate-scroll-cue {
     animation: none !important;
   }

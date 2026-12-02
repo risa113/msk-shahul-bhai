@@ -5,9 +5,10 @@ import { BRAND, assetUrl } from '../data/restaurant'
 import { MagneticWrap } from './MotionSection'
 
 const TOTAL_FRAMES = 120
+const START_FRAME_INDEX = 6
 const FRAME_WIDTH = 1920
 const FRAME_HEIGHT = 1080
-const STAGE_BG = '#130C03'
+const STAGE_BG = '#3F0913'
 const SAFE_WIDTH_RATIO = 0.86
 const SAFE_HEIGHT_RATIO = 0.9
 const MAX_CONCURRENT_PRELOADS = 6
@@ -25,21 +26,21 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t)
 }
 
-function buildPriorityOrder(total: number): number[] {
+function buildPriorityOrder(total: number, startIndex: number): number[] {
   const seen = new Set<number>()
   const order: number[] = []
   const push = (idx: number) => {
-    if (idx >= 0 && idx < total && !seen.has(idx)) {
+    if (idx >= startIndex && idx < total && !seen.has(idx)) {
       seen.add(idx)
       order.push(idx)
     }
   }
 
-  push(0)
+  push(startIndex)
   push(total - 1)
-  for (let i = 0; i < total; i += 8) push(i)
-  for (let i = 0; i < total; i += 2) push(i)
-  for (let i = 1; i < total; i += 2) push(i)
+  for (let i = startIndex; i < total; i += 8) push(i)
+  for (let i = startIndex; i < total; i += 2) push(i)
+  for (let i = startIndex + 1; i < total; i += 2) push(i)
   return order
 }
 
@@ -83,13 +84,59 @@ function getCameraPose(progress: number, isPortrait: boolean): { zoom: number; f
   return { zoom: 1.0, focalX: 0.51 }
 }
 
+function drawBurgundyBackdrop(
+  ctx: CanvasRenderingContext2D,
+  stageW: number,
+  stageH: number,
+  alpha: number
+) {
+  if (alpha <= 0.002) return
+  ctx.save()
+  ctx.globalAlpha = clamp(alpha, 0, 1)
+
+  const baseGrad = ctx.createLinearGradient(0, 0, stageW * 0.4, stageH)
+  baseGrad.addColorStop(0, '#6E1423')
+  baseGrad.addColorStop(0.45, '#540D1A')
+  baseGrad.addColorStop(1, '#32060E')
+  ctx.fillStyle = baseGrad
+  ctx.fillRect(0, 0, stageW, stageH)
+
+  const glowX = stageW < stageH ? stageW * 0.5 : stageW * 0.68
+  const glowY = stageW < stageH ? stageH * 0.46 : stageH * 0.48
+  const glowRadius = Math.max(stageW, stageH) * 0.65
+  const aura = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius)
+  aura.addColorStop(0, 'rgba(216, 171, 103, 0.2)')
+  aura.addColorStop(0.42, 'rgba(138, 33, 50, 0.24)')
+  aura.addColorStop(1, 'rgba(42, 4, 11, 0)')
+  ctx.fillStyle = aura
+  ctx.fillRect(0, 0, stageW, stageH)
+
+  if (stageW >= 1024) {
+    const leftGlow = ctx.createRadialGradient(
+      stageW * 0.24,
+      stageH * 0.45,
+      0,
+      stageW * 0.24,
+      stageH * 0.45,
+      stageW * 0.38
+    )
+    leftGlow.addColorStop(0, 'rgba(216, 171, 103, 0.1)')
+    leftGlow.addColorStop(1, 'rgba(42, 4, 11, 0)')
+    ctx.fillStyle = leftGlow
+    ctx.fillRect(0, 0, stageW, stageH)
+  }
+
+  ctx.restore()
+}
+
 function drawPannedSafeFrame(
   ctx: CanvasRenderingContext2D,
   image: HTMLImageElement,
   stageW: number,
   stageH: number,
   zoom: number,
-  focalX: number
+  focalX: number,
+  burgundyVeilAlpha: number
 ) {
   if (stageW <= 0 || stageH <= 0) return
 
@@ -100,72 +147,76 @@ function drawPannedSafeFrame(
   ctx.fillStyle = STAGE_BG
   ctx.fillRect(0, 0, stageW, stageH)
 
-  const coverScale = Math.max(stageW / imgW, stageH / imgH)
-  const maxSafeScale = Math.min(
-    stageW / (imgW * SAFE_WIDTH_RATIO),
-    stageH / (imgH * SAFE_HEIGHT_RATIO)
-  )
-  const baseScale = Math.min(coverScale, maxSafeScale)
+  if (burgundyVeilAlpha < 0.996) {
+    const coverScale = Math.max(stageW / imgW, stageH / imgH)
+    const maxSafeScale = Math.min(
+      stageW / (imgW * SAFE_WIDTH_RATIO),
+      stageH / (imgH * SAFE_HEIGHT_RATIO)
+    )
+    const baseScale = Math.min(coverScale, maxSafeScale)
 
-  let scale = baseScale * zoom
-  if (isPortrait && zoom > 1.001) {
-    const zoomMix = clamp((zoom - 1) / 0.24, 0, 1)
-    const portraitPanScale = Math.max(baseScale * zoom, (stageH * 0.5) / imgH)
-    scale = lerp(baseScale, portraitPanScale, zoomMix)
+    let scale = baseScale * zoom
+    if (isPortrait && zoom > 1.001) {
+      const zoomMix = clamp((zoom - 1) / 0.24, 0, 1)
+      const portraitPanScale = Math.max(baseScale * zoom, (stageH * 0.5) / imgH)
+      scale = lerp(baseScale, portraitPanScale, zoomMix)
+    }
+
+    const drawW = imgW * scale
+    const drawH = imgH * scale
+
+    const drawX =
+      drawW > stageW
+        ? (stageW - drawW) * clamp(focalX, 0, 1)
+        : stageW * 0.5 - drawW * 0.51
+
+    const verticalAnchor = isPortrait ? 0.48 : 0.45
+    const drawY = (stageH - drawH) * verticalAnchor
+
+    ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(image, drawX, drawY, drawW, drawH)
+
+    // Subtle narrow edge feathering only on exposed letterbox boundaries into burgundy STAGE_BG
+    const featherSide = 14
+    const featherTB = 8
+
+    if (drawX > 1) {
+      const g = ctx.createLinearGradient(drawX, 0, drawX + featherSide, 0)
+      g.addColorStop(0, STAGE_BG)
+      g.addColorStop(1, 'rgba(63, 9, 19, 0)')
+      ctx.fillStyle = g
+      ctx.fillRect(drawX, Math.max(0, drawY), featherSide, drawH)
+    }
+
+    const rightEdge = drawX + drawW
+    if (rightEdge < stageW - 1) {
+      const g = ctx.createLinearGradient(rightEdge - featherSide, 0, rightEdge, 0)
+      g.addColorStop(0, 'rgba(63, 9, 19, 0)')
+      g.addColorStop(1, STAGE_BG)
+      ctx.fillStyle = g
+      ctx.fillRect(rightEdge - featherSide, Math.max(0, drawY), featherSide, drawH)
+    }
+
+    if (drawY > 1) {
+      const g = ctx.createLinearGradient(0, drawY, 0, drawY + featherTB)
+      g.addColorStop(0, STAGE_BG)
+      g.addColorStop(1, 'rgba(63, 9, 19, 0)')
+      ctx.fillStyle = g
+      ctx.fillRect(Math.max(0, drawX), drawY, drawW, featherTB)
+    }
+
+    const bottomEdge = drawY + drawH
+    if (bottomEdge < stageH - 1) {
+      const g = ctx.createLinearGradient(0, bottomEdge - featherTB, 0, bottomEdge)
+      g.addColorStop(0, 'rgba(63, 9, 19, 0)')
+      g.addColorStop(1, STAGE_BG)
+      ctx.fillStyle = g
+      ctx.fillRect(Math.max(0, drawX), bottomEdge - featherTB, drawW, featherTB)
+    }
   }
 
-  const drawW = imgW * scale
-  const drawH = imgH * scale
-
-  const drawX =
-    drawW > stageW
-      ? (stageW - drawW) * clamp(focalX, 0, 1)
-      : stageW * 0.5 - drawW * 0.51
-
-  const verticalAnchor = isPortrait ? 0.48 : 0.45
-  const drawY = (stageH - drawH) * verticalAnchor
-
-  ctx.imageSmoothingEnabled = true
-  ctx.imageSmoothingQuality = 'high'
-  ctx.drawImage(image, drawX, drawY, drawW, drawH)
-
-  // Subtle narrow edge feathering only on exposed letterbox boundaries
-  const featherSide = 14
-  const featherTB = 8
-
-  if (drawX > 1) {
-    const g = ctx.createLinearGradient(drawX, 0, drawX + featherSide, 0)
-    g.addColorStop(0, STAGE_BG)
-    g.addColorStop(1, 'rgba(19, 12, 3, 0)')
-    ctx.fillStyle = g
-    ctx.fillRect(drawX, Math.max(0, drawY), featherSide, drawH)
-  }
-
-  const rightEdge = drawX + drawW
-  if (rightEdge < stageW - 1) {
-    const g = ctx.createLinearGradient(rightEdge - featherSide, 0, rightEdge, 0)
-    g.addColorStop(0, 'rgba(19, 12, 3, 0)')
-    g.addColorStop(1, STAGE_BG)
-    ctx.fillStyle = g
-    ctx.fillRect(rightEdge - featherSide, Math.max(0, drawY), featherSide, drawH)
-  }
-
-  if (drawY > 1) {
-    const g = ctx.createLinearGradient(0, drawY, 0, drawY + featherTB)
-    g.addColorStop(0, STAGE_BG)
-    g.addColorStop(1, 'rgba(19, 12, 3, 0)')
-    ctx.fillStyle = g
-    ctx.fillRect(Math.max(0, drawX), drawY, drawW, featherTB)
-  }
-
-  const bottomEdge = drawY + drawH
-  if (bottomEdge < stageH - 1) {
-    const g = ctx.createLinearGradient(0, bottomEdge - featherTB, 0, bottomEdge)
-    g.addColorStop(0, 'rgba(19, 12, 3, 0)')
-    g.addColorStop(1, STAGE_BG)
-    ctx.fillStyle = g
-    ctx.fillRect(Math.max(0, drawX), bottomEdge - featherTB, drawW, featherTB)
-  }
+  drawBurgundyBackdrop(ctx, stageW, stageH, burgundyVeilAlpha)
 }
 
 export function CinematicHeroStory() {
@@ -209,6 +260,7 @@ export function CinematicHeroStory() {
     let lastDrawnFrame = -1
     let lastDrawnZoom = -1
     let lastDrawnFocalX = -1
+    let lastDrawnVeilAlpha = -1
 
     const useSmallTier = window.innerWidth < 768
     const suffix = useSmallTier ? '-sm.webp' : '.webp'
@@ -261,18 +313,28 @@ export function CinematicHeroStory() {
       }
     }
 
+    const getDesiredFrameIndex = (progress: number): number => {
+      const seqT = clamp((clamp(progress, 0, 1) - 0.02) / 0.98, 0, 1)
+      return Math.round(START_FRAME_INDEX + seqT * (TOTAL_FRAMES - 1 - START_FRAME_INDEX))
+    }
+
     const renderFrame = (force = false) => {
       if (stageW <= 0 || stageH <= 0) return
 
-      const desiredIndex = Math.round(clamp(smoothProgress, 0, 1) * (TOTAL_FRAMES - 1))
+      const clampedProgress = clamp(smoothProgress, 0, 1)
+      const desiredIndex = getDesiredFrameIndex(clampedProgress)
       const drawIndex = findNearestLoadedIndex(desiredIndex, loaded)
       const isPortrait = stageW < stageH
-      const { zoom, focalX } = getCameraPose(smoothProgress, isPortrait)
+      const { zoom, focalX } = getCameraPose(clampedProgress, isPortrait)
+      const burgundyVeilAlpha = 1 - smoothstep(0.02, 0.19, clampedProgress)
 
-      if (drawIndex === -1) {
-        if (force) {
-          ctx.fillStyle = STAGE_BG
-          ctx.fillRect(0, 0, stageW, stageH)
+      if (drawIndex === -1 || burgundyVeilAlpha >= 0.996) {
+        if (force || lastDrawnFrame !== -2 || Math.abs(lastDrawnVeilAlpha - 1) >= 0.002) {
+          drawBurgundyBackdrop(ctx, stageW, stageH, 1)
+          lastDrawnFrame = -2
+          lastDrawnZoom = zoom
+          lastDrawnFocalX = focalX
+          lastDrawnVeilAlpha = 1
         }
         return
       }
@@ -281,7 +343,8 @@ export function CinematicHeroStory() {
         !force &&
         drawIndex === lastDrawnFrame &&
         Math.abs(zoom - lastDrawnZoom) < 0.0008 &&
-        Math.abs(focalX - lastDrawnFocalX) < 0.0008
+        Math.abs(focalX - lastDrawnFocalX) < 0.0008 &&
+        Math.abs(burgundyVeilAlpha - lastDrawnVeilAlpha) < 0.002
       ) {
         return
       }
@@ -289,10 +352,11 @@ export function CinematicHeroStory() {
       const img = images[drawIndex]
       if (!img) return
 
-      drawPannedSafeFrame(ctx, img, stageW, stageH, zoom, focalX)
+      drawPannedSafeFrame(ctx, img, stageW, stageH, zoom, focalX, burgundyVeilAlpha)
       lastDrawnFrame = drawIndex
       lastDrawnZoom = zoom
       lastDrawnFocalX = focalX
+      lastDrawnVeilAlpha = burgundyVeilAlpha
     }
 
     const syncCanvasSize = () => {
@@ -364,7 +428,7 @@ export function CinematicHeroStory() {
     window.addEventListener('resize', onResize, { passive: true })
     window.visualViewport?.addEventListener('resize', onResize)
 
-    const queue = buildPriorityOrder(TOTAL_FRAMES)
+    const queue = buildPriorityOrder(TOTAL_FRAMES, START_FRAME_INDEX)
     let cursor = 0
 
     const loadNext = () => {
@@ -378,9 +442,9 @@ export function CinematicHeroStory() {
       const markLoaded = () => {
         if (isDestroyed) return
         loaded[idx] = true
-        const desired = Math.round(smoothProgress * (TOTAL_FRAMES - 1))
+        const desired = getDesiredFrameIndex(smoothProgress)
         if (
-          lastDrawnFrame === -1 ||
+          lastDrawnFrame < START_FRAME_INDEX ||
           Math.abs(idx - desired) <= Math.abs(lastDrawnFrame - desired)
         ) {
           renderFrame(true)
@@ -421,7 +485,7 @@ export function CinematicHeroStory() {
     return (
       <section
         aria-label="MSK Shahul Bhai Biryani – Taste Tradition Together"
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#130C03] pt-20 pb-8 text-white sm:pt-24 sm:pb-10"
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#6E1423] via-[#4C0B17] to-[#2B060D] pt-20 pb-8 text-white sm:pt-24 sm:pb-10"
       >
         <div className="mx-auto hidden w-full max-w-7xl px-5 pt-4 text-center sm:px-8 portrait:block">
           <h1 className="font-serif text-3xl leading-tight font-extrabold text-white">
@@ -471,11 +535,11 @@ export function CinematicHeroStory() {
     <section
       ref={trackRef}
       aria-label="MSK Shahul Bhai Biryani interactive scroll hero showcase"
-      className="relative h-[300svh] bg-[#130C03] sm:h-[320svh] lg:h-[340svh]"
+      className="relative h-[300svh] bg-[#3F0913] sm:h-[320svh] lg:h-[340svh]"
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#130C03]"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-gradient-to-b from-[#6E1423] via-[#540D1A] to-[#32060E]"
       >
         {/* Scroll-Scrubbed & Smoothly Panned Canvas Stage (clears 72px fixed header) */}
         <div ref={stageRef} className="absolute inset-x-0 top-[72px] bottom-0">
@@ -487,44 +551,140 @@ export function CinematicHeroStory() {
           />
         </div>
 
-        {/* Opening Editorial Intro (0% -> 16%, clears nicely above mobile canvas and fades cleanly on scroll) */}
+        {/* Opening Editorial Intro (0% -> 16%, symmetrical two-column royal layout on desktop, centerpiece on mobile) */}
         <div
           ref={introOverlayRef}
-          className="pointer-events-auto absolute inset-x-0 top-[76px] bottom-6 z-20 mx-auto flex max-w-7xl flex-col justify-between px-5 pt-3 pb-3 sm:px-8 sm:pt-8 lg:px-10"
+          className="pointer-events-auto absolute inset-x-0 top-[76px] bottom-4 z-20 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-2 pb-2 sm:bottom-6 sm:px-8 sm:pt-5 sm:pb-3 lg:px-10"
         >
-          <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:my-auto lg:text-left">
-            <div className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-[#211306]/85 px-3.5 py-1.5 backdrop-blur-md sm:mb-4">
-              <img
-                src={BRAND.logoPath}
-                alt="MSK Shahul Bhai Crest Logo"
-                width={28}
-                height={35}
-                className="h-6 w-auto rounded-full object-contain sm:h-7"
-              />
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-gold-soft uppercase sm:text-[11px]">
-                THE ART OF BIRYANI · MSK SHAHUL BHAI
-              </span>
+          <div className="my-auto grid w-full grid-cols-1 items-center gap-3.5 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Editorial Headline & Heritage Callout */}
+            <div className="mx-auto max-w-xl text-center lg:col-span-5 lg:mx-0 lg:text-left">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#3F0913]/85 px-3 py-1 backdrop-blur-md sm:mb-4 sm:gap-2.5 sm:px-3.5 sm:py-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
+                <span className="font-royal text-[9px] font-semibold tracking-[0.22em] text-gold-soft uppercase sm:text-[11px]">
+                  THE ART OF BIRYANI · EST. {BRAND.establishedYear}
+                </span>
+              </div>
+
+              <h1 className="font-serif text-[1.9rem] leading-[1.04] font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(32,4,9,0.75)] sm:text-5xl lg:text-[4.1rem]">
+                MORE THAN{' '}
+                <em className="font-luxury msk-gold-foil inline-block whitespace-nowrap text-[1.15em] font-bold italic tracking-normal lg:block">
+                  A Meal.
+                </em>
+              </h1>
+
+              <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-cream/95 drop-shadow-[0_2px_12px_rgba(32,4,9,0.72)] sm:mt-4 sm:text-lg lg:mx-0">
+                A tradition of flavour, crafted with passion.
+              </p>
+
+              <div className="mt-5 hidden items-center gap-3 border-t border-gold/25 pt-4 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-gold-soft/85 uppercase lg:flex">
+                <span>Dum Biryani</span>
+                <span aria-hidden="true" className="text-gold">
+                  ◆
+                </span>
+                <span>Mandi 6:30 PM</span>
+                <span aria-hidden="true" className="text-gold">
+                  ◆
+                </span>
+                <span>Royal Catering</span>
+              </div>
             </div>
 
-            <h1 className="font-serif text-[2rem] leading-[1.06] font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(10,6,2,0.92)] sm:text-5xl lg:text-[4.25rem]">
-              MORE THAN <em className="text-gold italic">A MEAL.</em>
-            </h1>
+            {/* Imperial Royal Shop Nameplate filling the opening burgundy canvas */}
+            <div className="lg:col-span-7">
+              <div className="relative mx-auto w-full max-w-[350px] overflow-hidden rounded-[1.5rem] border border-gold/40 bg-gradient-to-br from-[#5D101E]/78 via-[#3B0812]/72 to-[#220308]/86 px-5 py-4 text-center shadow-[0_28px_72px_-16px_rgba(16,2,5,0.85)] backdrop-blur-md sm:max-w-[500px] sm:rounded-[2.1rem] sm:px-9 sm:py-7 lg:mr-0 lg:ml-auto lg:max-w-[575px] lg:py-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(216,171,103,0.18),transparent_68%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-2 rounded-[1.15rem] border border-gold/22 sm:inset-3.5 sm:rounded-[1.6rem]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3.5 left-3.5 h-1.5 w-1.5 rotate-45 bg-gold/75 sm:top-5 sm:left-5"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3.5 right-3.5 h-1.5 w-1.5 rotate-45 bg-gold/75 sm:top-5 sm:right-5"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3.5 left-3.5 h-1.5 w-1.5 rotate-45 bg-gold/75 sm:bottom-5 sm:left-5"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3.5 bottom-3.5 h-1.5 w-1.5 rotate-45 bg-gold/75 sm:right-5 sm:bottom-5"
+                />
 
-            <p className="mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-cream/95 drop-shadow-[0_2px_12px_rgba(10,6,2,0.9)] sm:mt-4 sm:text-lg lg:mx-0">
-              A tradition of flavour, crafted with passion.
-            </p>
+                <div className="relative mx-auto flex items-center justify-center gap-3 sm:gap-4">
+                  <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold/70 sm:w-16" />
+                  <div className="relative flex items-center justify-center">
+                    <span
+                      aria-hidden="true"
+                      className="msk-crest-aura pointer-events-none absolute inset-[-6px] rounded-full bg-[radial-gradient(circle,rgba(216,171,103,0.34),transparent_70%)]"
+                    />
+                    <img
+                      src={BRAND.logoPath}
+                      alt="MSK Shahul Bhai Biryani Royal Crest"
+                      width={56}
+                      height={70}
+                      className="relative h-9 w-auto rounded-full object-contain drop-shadow-[0_4px_14px_rgba(24,3,7,0.7)] sm:h-14"
+                    />
+                  </div>
+                  <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold/70 sm:w-16" />
+                </div>
+
+                <p className="font-royal relative mt-1.5 text-[8px] font-semibold tracking-[0.38em] text-gold-soft/90 uppercase sm:mt-3 sm:text-[11px]">
+                  ROYAL DUM HERITAGE · EST. {BRAND.establishedYear}
+                </p>
+
+                <div className="relative mt-1 sm:mt-2.5">
+                  <span className="font-royal block text-[10px] font-bold tracking-[0.54em] text-gold-soft sm:text-sm">
+                    M · S · K
+                  </span>
+                  <span className="font-luxury msk-gold-foil mt-0.5 block px-1 text-[2.45rem] leading-[0.95] font-bold italic tracking-[0.01em] sm:text-[3.85rem] lg:text-[4.35rem]">
+                    Shahul Bhai
+                  </span>
+                  <span className="font-royal mt-0.5 block text-[1.2rem] font-extrabold tracking-[0.36em] text-white drop-shadow-[0_4px_14px_rgba(20,3,6,0.75)] sm:mt-1 sm:text-[1.95rem] lg:text-[2.2rem]">
+                    BIRYANI
+                  </span>
+                </div>
+
+                <div className="relative mx-auto my-2 flex max-w-xs items-center justify-center gap-2.5 sm:my-3.5">
+                  <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold/55 to-gold/80" />
+                  <span className="font-royal text-[8px] font-semibold tracking-[0.26em] text-gold uppercase sm:text-[9px]">
+                    BIRYANI &amp; CATERING
+                  </span>
+                  <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold/55 to-gold/80" />
+                </div>
+
+                <p className="font-luxury relative text-[14px] leading-snug font-semibold italic tracking-wide text-cream/95 sm:text-xl">
+                  &ldquo;{BRAND.heritageTagline}&rdquo;
+                </p>
+
+                <p className="relative mt-1 text-[8px] font-semibold tracking-[0.24em] text-gold/85 uppercase sm:mt-2 sm:text-[10px]">
+                  {BRAND.locality} · {BRAND.city}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-2.5 pb-2 pr-14 sm:flex-row sm:pr-44">
+          <div className="flex flex-col items-center justify-between gap-2 pb-1 sm:flex-row sm:gap-2.5 sm:pb-2 sm:pr-44">
             <span className="hidden text-[10px] font-semibold tracking-[0.22em] text-cream/75 uppercase sm:inline">
               Melapalayam, Tirunelveli · Authentic Dum Handi
             </span>
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-[#211306]/85 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-gold-soft uppercase backdrop-blur-md sm:text-[11px]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-[#3F0913]/85 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-gold-soft uppercase backdrop-blur-md sm:py-2 sm:text-[11px]">
               <span>SCROLL TO EXPERIENCE</span>
               <ChevronDown className="animate-scroll-cue h-3.5 w-3.5 text-gold" />
             </div>
             <a
               href="#brand-intro"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('brand-intro')?.scrollIntoView({ behavior: 'smooth' })
+              }}
               className="text-[10px] font-semibold tracking-[0.18em] text-cream/80 underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold-soft"
             >
               Skip to Kitchen Story
@@ -539,7 +699,7 @@ export function CinematicHeroStory() {
           style={{ opacity: 0 }}
           className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center pr-14 sm:pr-44"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-[#130C03]/70 px-3.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-soft/90 uppercase backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-[#3F0913]/78 px-3.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-soft/90 uppercase backdrop-blur-sm">
             <span>Scroll to reveal</span>
             <ArrowDown className="h-3 w-3 text-gold" />
           </span>
@@ -553,7 +713,7 @@ export function CinematicHeroStory() {
         >
           {/* Mobile Portrait Top Heading (sits in upper dark space above uncropped banner) */}
           <div className="mx-auto hidden max-w-md text-center portrait:block">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#211306]/85 px-3 py-1 backdrop-blur-md">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold/55 bg-[#3F0913]/85 px-3 py-1 backdrop-blur-md">
               <img
                 src={BRAND.logoPath}
                 alt="MSK Shahul Bhai Biryani emblem"
@@ -561,17 +721,20 @@ export function CinematicHeroStory() {
                 height={30}
                 className="h-5 w-auto rounded-full object-contain"
               />
-              <span className="text-[9px] font-bold tracking-[0.18em] text-gold-soft uppercase">
+              <span className="font-royal text-[9px] font-bold tracking-[0.18em] text-gold-soft uppercase">
                 MSK SHAHUL BHAI BIRYANI
               </span>
             </div>
-            <h2 className="font-serif text-[1.45rem] leading-[1.1] font-extrabold text-white drop-shadow-[0_4px_16px_rgba(10,6,2,0.95)]">
-              THE TASTE THAT BRINGS <em className="text-gold italic">EVERYONE TOGETHER.</em>
+            <h2 className="font-serif text-[1.45rem] leading-[1.1] font-extrabold text-white drop-shadow-[0_4px_16px_rgba(26,4,8,0.9)]">
+              THE TASTE THAT BRINGS{' '}
+              <em className="font-luxury msk-gold-foil text-[1.12em] font-bold italic">
+                Everyone Together.
+              </em>
             </h2>
           </div>
 
           {/* Bottom Dock Actions (positioned cleanly below artwork on both desktop & mobile) */}
-          <div className="mr-14 flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-gold/30 bg-[#130C03]/82 px-3.5 py-2.5 backdrop-blur-md sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
+          <div className="mr-14 flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-gold/30 bg-[#2B060D]/84 px-3.5 py-2.5 backdrop-blur-md sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
             <div className="flex w-full flex-wrap items-center justify-center gap-2.5 sm:w-auto sm:justify-start">
               <MagneticWrap className="flex-1 sm:flex-initial" strength={3.5}>
                 <Link
