@@ -2,19 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mskshahulbhaibiriyani.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://mskshahulbhaibiriyani.com/animations/msk-biryani/poster-hero.webp</image:loc>
-      <image:title>Traditional Copper Handi Biryani Hero Poster</image:title>
-      <image:caption>Hammered copper biryani handi at MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli</image:caption>
-      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://mskshahulbhaibiriyani.com/images/story/08-final-hero.webp</image:loc>
-      <image:title>MSK Shahul Bhai Biryani Mutton and Chicken Platter Showcase</image:title>
-      <image:caption>Signature Mutton Biryani and Chicken Biryani served on hammered brass platters at MSK Shahul Bhai Biryani</image:caption>
+      <image:loc>https://mskshahulbhaibiriyani.com/animations/msk-hero/final-banner.webp</image:loc>
+      <image:title>MSK Shahul Bhai Biryani Interactive Restaurant Banner</image:title>
+      <image:caption>Shahul Bhai with steaming biryani platter and MSK Shahul Bhai Biryani emblem in Melapalayam, Tirunelveli</image:caption>
       <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
     </image:image>
     <image:image>
@@ -98,7 +92,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/menu/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -278,7 +272,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/menu/mandi/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -314,7 +308,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/signature/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -344,7 +338,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/catering/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -368,7 +362,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/wedding-catering/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -392,7 +386,7 @@
   </url>
   <url>
     <loc>https://mskshahulbhaibiriyani.com/about/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>

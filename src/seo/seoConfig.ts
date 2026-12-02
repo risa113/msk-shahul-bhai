@@ -246,8 +246,8 @@ const ROUTE_SEO_CONFIG: Record<RouteSeoKey, Omit<RouteSeoMeta, 'canonicalUrl' | 
     ogImagePath: BRAND_IMAGES.founderPortrait.path,
     ogImageAlt: 'Shahul Bhai, founder of MSK Shahul Bhai Biryani, with signature biryani platter and brand emblem',
     preloadHero: true,
-    preloadPath: 'animations/msk-biryani/poster-hero.webp',
-    preloadWidths: [420, 720],
+    preloadPath: 'animations/msk-hero/final-banner.webp',
+    preloadWidths: [1280, 1920],
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },
   menu: {
@@ -551,16 +551,9 @@ export function getRouteSitemapImages(key: RouteSeoKey): SitemapImageEntry[] {
   if (key === 'home') {
     add(
       assetPathToSitemapEntry(
-        'animations/msk-biryani/poster-hero.webp',
-        'Traditional Copper Handi Biryani Hero Poster',
-        'Hammered copper biryani handi at MSK Shahul Bhai Biryani in Melapalayam, Tirunelveli'
-      )
-    )
-    add(
-      assetPathToSitemapEntry(
-        'images/story/08-final-hero.webp',
-        'MSK Shahul Bhai Biryani Mutton and Chicken Platter Showcase',
-        'Signature Mutton Biryani and Chicken Biryani served on hammered brass platters at MSK Shahul Bhai Biryani'
+        'animations/msk-hero/final-banner.webp',
+        'MSK Shahul Bhai Biryani Interactive Restaurant Banner',
+        'Shahul Bhai with steaming biryani platter and MSK Shahul Bhai Biryani emblem in Melapalayam, Tirunelveli'
       )
     )
     add(

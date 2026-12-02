@@ -9,14 +9,15 @@ interface ParallaxTarget {
 
 const activeTargets = new Map<HTMLElement, ParallaxTarget>()
 const observedTargets = new Set<HTMLElement>()
+const targetConfigs = new Map<HTMLElement, ParallaxTarget>()
 let sharedObserver: IntersectionObserver | null = null
 let scrollListenerAttached = false
 let rafId = 0
 
 function getResponsiveFactor(): number {
   const width = window.innerWidth || 1024
-  if (width < 768) return 0.62
-  if (width < 1024) return 0.8
+  if (width < 768) return 0.85
+  if (width < 1024) return 0.92
   return 1
 }
 
@@ -27,7 +28,6 @@ function flushParallaxFrame() {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800
   const factor = getResponsiveFactor()
 
-  // Batch DOM reads before any style writes to prevent layout thrashing
   const updates: Array<{ el: HTMLElement; py: string; ps: string }> = []
 
   for (const target of activeTargets.values()) {
@@ -35,7 +35,7 @@ function flushParallaxFrame() {
     const totalTravel = vh + rect.height
     const rawProgress = totalTravel > 0 ? (vh - rect.top) / totalTravel : 0.5
     const clamped = Math.max(0, Math.min(1, rawProgress))
-    const centered = (clamped - 0.5) * 2 // -1 at bottom enter, +1 at top exit
+    const centered = (clamped - 0.5) * 2
 
     const py = centered * target.translateY * factor
     const scaleDelta = (target.scaleTo - target.scaleFrom) * factor
@@ -65,9 +65,8 @@ function ensureSharedListeners(el: HTMLElement, config: ParallaxTarget): () => v
       (entries) => {
         for (const entry of entries) {
           const targetEl = entry.target as HTMLElement
-          const stored = targetEl.dataset.mskParallaxActive
           if (entry.isIntersecting) {
-            if (!stored) targetEl.dataset.mskParallaxActive = '1'
+            targetEl.dataset.mskParallaxActive = '1'
             const cfg = targetConfigs.get(targetEl)
             if (cfg) activeTargets.set(targetEl, cfg)
             scheduleParallaxUpdate()
@@ -77,7 +76,7 @@ function ensureSharedListeners(el: HTMLElement, config: ParallaxTarget): () => v
           }
         }
       },
-      { rootMargin: '14% 0px 14% 0px', threshold: 0 }
+      { rootMargin: '25% 0px 25% 0px', threshold: 0 }
     )
   }
 
@@ -87,6 +86,7 @@ function ensureSharedListeners(el: HTMLElement, config: ParallaxTarget): () => v
 
   if (!scrollListenerAttached) {
     window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true })
+    window.addEventListener('touchmove', scheduleParallaxUpdate, { passive: true })
     window.addEventListener('resize', scheduleParallaxUpdate, { passive: true })
     scrollListenerAttached = true
   }
@@ -102,6 +102,7 @@ function ensureSharedListeners(el: HTMLElement, config: ParallaxTarget): () => v
       sharedObserver = null
       if (scrollListenerAttached) {
         window.removeEventListener('scroll', scheduleParallaxUpdate)
+        window.removeEventListener('touchmove', scheduleParallaxUpdate)
         window.removeEventListener('resize', scheduleParallaxUpdate)
         scrollListenerAttached = false
       }
@@ -112,8 +113,6 @@ function ensureSharedListeners(el: HTMLElement, config: ParallaxTarget): () => v
     }
   }
 }
-
-const targetConfigs = new Map<HTMLElement, ParallaxTarget>()
 
 interface UseScrollParallaxOptions {
   /** Max desktop vertical travel in px (+/-) across viewport transit */
@@ -158,10 +157,9 @@ export function useScrollParallax<T extends HTMLElement = HTMLDivElement>(
       scaleTo,
     })
 
-    // Sync initial frame if element is already near viewport
     const rect = el.getBoundingClientRect()
     const vh = window.innerHeight || document.documentElement.clientHeight || 800
-    if (rect.bottom > -vh * 0.14 && rect.top < vh * 1.14) {
+    if (rect.bottom > -vh * 0.25 && rect.top < vh * 1.25) {
       activeTargets.set(el, { el, translateY, scaleFrom, scaleTo })
       scheduleParallaxUpdate()
     }
@@ -171,4 +169,3 @@ export function useScrollParallax<T extends HTMLElement = HTMLDivElement>(
 
   return ref
 }
-

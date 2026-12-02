@@ -5,11 +5,11 @@ export type InViewState = 'ssr' | 'waiting' | 'visible'
 interface UseRepeatInViewOptions {
   /** Keep visible once revealed instead of resetting off-screen (default: false) */
   once?: boolean
-  /** Fraction of element required to trigger reveal when small (default: 0.1) */
+  /** Fraction of element required to trigger reveal (default: 0.01) */
   threshold?: number
-  /** Viewport margin for early/late entry trigger (default: '0px 0px -6% 0px') */
+  /** Viewport margin for early entry trigger (default: '0px 0px 8% 0px') */
   rootMargin?: string
-  /** Visible pixel height threshold for tall sections (default: 72) */
+  /** Visible pixel height threshold for tall sections (default: 8) */
   minIntersectHeight?: number
   /** Skip observer and keep visible immediately */
   disabled?: boolean
@@ -24,13 +24,54 @@ interface PooledObserver {
 
 const observerPool = new Map<string, PooledObserver>()
 
+// Fallback scroll sync ensures fast mobile flick scrolls never leave elements stuck invisible.
+const waitingSyncRegistry = new Map<Element, () => void>()
+let fallbackListenersAttached = false
+let fallbackRafId = 0
+
+function runWaitingVisibilitySync() {
+  fallbackRafId = 0
+  if (waitingSyncRegistry.size === 0) return
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800
+  for (const checkFn of Array.from(waitingSyncRegistry.values())) {
+    checkFn()
+  }
+  void vh
+}
+
+function scheduleWaitingSync() {
+  if (fallbackRafId !== 0 || waitingSyncRegistry.size === 0) return
+  fallbackRafId = window.requestAnimationFrame(runWaitingVisibilitySync)
+}
+
+function registerWaitingSync(el: Element, checkFn: () => void): () => void {
+  waitingSyncRegistry.set(el, checkFn)
+  if (!fallbackListenersAttached) {
+    window.addEventListener('scroll', scheduleWaitingSync, { passive: true })
+    window.addEventListener('resize', scheduleWaitingSync, { passive: true })
+    fallbackListenersAttached = true
+  }
+  return () => {
+    waitingSyncRegistry.delete(el)
+    if (waitingSyncRegistry.size === 0 && fallbackListenersAttached) {
+      window.removeEventListener('scroll', scheduleWaitingSync)
+      window.removeEventListener('resize', scheduleWaitingSync)
+      fallbackListenersAttached = false
+      if (fallbackRafId !== 0) {
+        window.cancelAnimationFrame(fallbackRafId)
+        fallbackRafId = 0
+      }
+    }
+  }
+}
+
 function getPooledObserver(threshold: number, rootMargin: string): PooledObserver {
   const key = `${threshold}|${rootMargin}`
   const existing = observerPool.get(key)
   if (existing) return existing
 
   const handlers = new Map<Element, ObserverEntryHandler>()
-  const thresholds = threshold > 0 ? [0, threshold, 0.15] : [0]
+  const thresholds = threshold > 0 ? [0, threshold] : [0]
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -73,17 +114,17 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * Repeatable Intersection Observer hook with SSR visibility, pooled native observers,
- * hysteresis entry/exit thresholds to prevent flickering, and reduced-motion safety.
+ * Repeatable Intersection Observer hook with SSR visibility, pooled observers,
+ * fast-scroll mobile fallback sync, and reduced-motion safety.
  */
 export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
   options: UseRepeatInViewOptions = {}
 ) {
   const {
     once = false,
-    threshold = 0.04,
-    rootMargin = '0px 0px -6% 0px',
-    minIntersectHeight = 20,
+    threshold = 0.01,
+    rootMargin = '0px 0px 8% 0px',
+    minIntersectHeight = 8,
     disabled = false,
   } = options
 
@@ -106,12 +147,27 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     mediaQuery.addEventListener?.('change', onMotionPrefChange)
 
     const rect = el.getBoundingClientRect()
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight
-    const initiallyVisible = rect.bottom > 0 && rect.top < viewportHeight * 0.96
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800
+    const initiallyVisible = rect.bottom > 0 && rect.top < viewportHeight * 1.05
 
     setState(initiallyVisible ? 'visible' : 'waiting')
 
     let hasRevealedOnce = initiallyVisible
+
+    const checkRectFallback = () => {
+      if (mediaQuery.matches) {
+        setState('visible')
+        return
+      }
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800
+      if (r.bottom > 0 && r.top < vh * 1.04) {
+        hasRevealedOnce = true
+        setState('visible')
+      }
+    }
+
+    const unregisterFallback = registerWaitingSync(el, checkRectFallback)
 
     const unsubscribe = subscribeElement(el, threshold, rootMargin, (entry) => {
       if (mediaQuery.matches) {
@@ -119,21 +175,23 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
         return
       }
 
-      const targetHeight = entry.boundingClientRect.height
       const vh = window.innerHeight || document.documentElement.clientHeight || 800
-      const smallTargetRatio = targetHeight <= 160 ? Math.min(0.05, threshold) : threshold
+      const bRect = entry.boundingClientRect
       const isEntering =
         entry.isIntersecting &&
-        (entry.intersectionRatio >= smallTargetRatio ||
+        (entry.intersectionRatio > 0 ||
           entry.intersectionRect.height >= minIntersectHeight ||
-          entry.boundingClientRect.top < vh * 0.75 ||
-          targetHeight === 0)
+          bRect.top < vh * 1.04 ||
+          bRect.height === 0)
 
       if (isEntering) {
         hasRevealedOnce = true
         setState('visible')
-        if (once) unsubscribe()
-      } else if (!entry.isIntersecting && !once) {
+        if (once) {
+          unsubscribe()
+          unregisterFallback()
+        }
+      } else if (!entry.isIntersecting && !once && (bRect.top > vh + 32 || bRect.bottom < -32)) {
         hasRevealedOnce = false
         setState('waiting')
       } else if (once && hasRevealedOnce) {
@@ -143,6 +201,7 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
 
     return () => {
       unsubscribe()
+      unregisterFallback()
       mediaQuery.removeEventListener?.('change', onMotionPrefChange)
     }
   }, [once, threshold, rootMargin, minIntersectHeight, disabled])
@@ -153,4 +212,3 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     isVisible: state === 'visible' || state === 'ssr',
   }
 }
-

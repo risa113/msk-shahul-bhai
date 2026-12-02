@@ -71,7 +71,7 @@ export function InstagramShowcaseSection() {
   return (
     <section
       aria-labelledby="instagram-showcase-heading"
-      className="border-t border-gold/30 bg-white py-16 sm:py-24"
+      className="overflow-x-clip border-t border-gold/30 bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

@@ -45,7 +45,7 @@ export function HomePage() {
       <CinematicHeroStory />
 
       {/* Brand Introduction */}
-      <section id="brand-intro" className="bg-cream py-20 sm:py-28">
+      <section id="brand-intro" className="overflow-x-clip bg-cream py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -153,7 +153,7 @@ export function HomePage() {
       <FeaturedSelectionsSection dishes={featuredDishes} />
 
       {/* Signature Dish Showcase */}
-      <section className="border-t border-gold/30 bg-white py-20 sm:py-28">
+      <section className="overflow-x-clip border-t border-gold/30 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <Reveal variant="scale-blur" className="lg:col-span-6">
@@ -206,7 +206,7 @@ export function HomePage() {
       </section>
 
       {/* Catering & Bulk Orders Promotion */}
-      <section className="border-t border-gold/40 bg-gradient-to-br from-brand-primary via-brand-primary to-brand-deep py-20 text-white sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/40 bg-gradient-to-br from-brand-primary via-brand-primary to-brand-deep py-20 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -287,7 +287,7 @@ export function HomePage() {
       <InstagramShowcaseSection />
 
       {/* Restaurant Location, NAP & Visit Us */}
-      <section className="border-t border-gold/30 bg-cream py-20 sm:py-24">
+      <section className="overflow-x-clip border-t border-gold/30 bg-cream py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">

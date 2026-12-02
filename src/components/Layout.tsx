@@ -28,7 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1 overflow-x-clip">
+      <main id="main-content" className="flex-1">
         <div key={pathname} className="msk-page-enter">
           {children}
         </div>
