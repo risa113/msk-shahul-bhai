@@ -145,11 +145,7 @@ export function useScrollParallax<T extends HTMLElement = HTMLDivElement>(
     const el = ref.current
     if (!el) return
 
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-    if (disabled || reducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (disabled || typeof IntersectionObserver === 'undefined') {
       el.style.setProperty('--msk-py', '0px')
       el.style.setProperty('--msk-ps', '1')
       return

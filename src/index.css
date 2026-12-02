@@ -124,15 +124,6 @@
   animation: gentle-float 2.2s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-  .animate-scroll-cue {
-    animation: none !important;
-  }
-}
-
 /* Home Biryani & Evening Mandi Section Scroll & Hover Animations */
 .bm-section {
   --bm-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -392,20 +383,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bm-section[data-bm-state] * {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    transition: none !important;
-    animation: none !important;
-  }
-  .bm-card:hover .bm-card-img,
-  .bm-cta-link:hover .bm-cta-arrow {
-    transform: none !important;
-  }
-}
-
 /* Home Featured Selections Section — Replayable Cinematic Clip-Path & Focus Reveal */
 .fs-section {
   --fs-ease: cubic-bezier(0.19, 1, 0.22, 1);
@@ -607,27 +584,6 @@
 
   .fs-section[data-fs-state="visible"] .fs-divider {
     width: 3.5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fs-section[data-fs-state],
-  .fs-section[data-fs-state] * {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-    transition: none !important;
-    animation: none !important;
-  }
-  .fs-section[data-fs-state] .fs-eyebrow {
-    letter-spacing: 0.26em !important;
-  }
-  .fs-section[data-fs-state] .fs-category {
-    letter-spacing: 0.2em !important;
-  }
-  .fs-card:hover .fs-card-img {
-    transform: none !important;
   }
 }
 
@@ -1255,54 +1211,4 @@ textarea:focus-visible {
 
 .msk-crest-aura {
   animation: mskCrestAura 4.2s ease-in-out infinite;
-}
-
-/* Accessibility: complete override for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .msk-hero-media,
-  .msk-hero-stagger,
-  .msk-hero-headline,
-  .msk-hero-copy,
-  .msk-hero-actions,
-  .msk-hero-bar,
-  .msk-nav-brand,
-  .msk-page-enter,
-  .msk-whatsapp-float,
-  .msk-crest-aura,
-  .animate-scroll-cue {
-    animation: none !important;
-  }
-
-  .msk-reveal,
-  .msk-reveal[data-motion='waiting'],
-  .msk-reveal[data-motion='visible'],
-  .msk-divider,
-  .msk-divider[data-motion='waiting'],
-  .msk-divider[data-motion='visible'] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-    transition: none !important;
-  }
-
-  .msk-parallax-frame,
-  .msk-magnetic {
-    transform: none !important;
-    transition: none !important;
-    will-change: auto !important;
-  }
-
-  .msk-mobile-drawer,
-  .msk-mobile-drawer .msk-mobile-item,
-  .msk-nav-underline,
-  .msk-btn,
-  .msk-arrow-right,
-  .msk-arrow-left,
-  .msk-arrow-diag,
-  .msk-img-zoom,
-  .msk-card-hover,
-  .luxury-panel {
-    transition: none !important;
-  }
 }

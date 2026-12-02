@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowRight, ChevronDown, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BRAND, assetUrl } from '../data/restaurant'
 import { MagneticWrap } from './MotionSection'
 
 const TOTAL_FRAMES = 120
-const START_FRAME_INDEX = 6
+const START_FRAME_INDEX = 12
 const FRAME_WIDTH = 1920
 const FRAME_HEIGHT = 1080
 const STAGE_BG = '#3F0913'
@@ -229,20 +229,7 @@ export function CinematicHeroStory() {
   const finalOverlayRef = useRef<HTMLDivElement | null>(null)
   const progressBarRef = useRef<HTMLDivElement | null>(null)
 
-  const [reducedMotion, setReducedMotion] = useState(false)
-
   useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
-    if (!mq) return
-    const sync = () => setReducedMotion(mq.matches)
-    sync()
-    mq.addEventListener?.('change', sync)
-    return () => mq.removeEventListener?.('change', sync)
-  }, [])
-
-  useEffect(() => {
-    if (reducedMotion) return
-
     const track = trackRef.current
     const sticky = stickyRef.current
     const stage = stageRef.current
@@ -281,12 +268,12 @@ export function CinematicHeroStory() {
     let smoothProgress = targetProgress
 
     const updateOverlays = (progress: number) => {
-      const introAlpha = 1 - smoothstep(0.02, 0.17, progress)
+      const introAlpha = 1 - smoothstep(0.015, 0.14, progress)
       const introShift = (1 - introAlpha) * -22
 
       const midCueAlpha =
-        progress > 0.14 && progress < 0.84
-          ? smoothstep(0.14, 0.24, progress) * (1 - smoothstep(0.72, 0.84, progress))
+        progress > 0.12 && progress < 0.84
+          ? smoothstep(0.12, 0.22, progress) * (1 - smoothstep(0.72, 0.84, progress))
           : 0
 
       const finalAlpha = smoothstep(0.84, 0.96, progress)
@@ -314,7 +301,7 @@ export function CinematicHeroStory() {
     }
 
     const getDesiredFrameIndex = (progress: number): number => {
-      const seqT = clamp((clamp(progress, 0, 1) - 0.02) / 0.98, 0, 1)
+      const seqT = clamp((clamp(progress, 0, 1) - 0.015) / 0.985, 0, 1)
       return Math.round(START_FRAME_INDEX + seqT * (TOTAL_FRAMES - 1 - START_FRAME_INDEX))
     }
 
@@ -326,7 +313,7 @@ export function CinematicHeroStory() {
       const drawIndex = findNearestLoadedIndex(desiredIndex, loaded)
       const isPortrait = stageW < stageH
       const { zoom, focalX } = getCameraPose(clampedProgress, isPortrait)
-      const burgundyVeilAlpha = 1 - smoothstep(0.02, 0.19, clampedProgress)
+      const burgundyVeilAlpha = 1 - smoothstep(0.015, 0.15, clampedProgress)
 
       if (drawIndex === -1 || burgundyVeilAlpha >= 0.996) {
         if (force || lastDrawnFrame !== -2 || Math.abs(lastDrawnVeilAlpha - 1) >= 0.002) {
@@ -390,7 +377,8 @@ export function CinematicHeroStory() {
         smoothProgress = targetProgress
         lastTime = 0
       } else {
-        const damping = 1 - Math.exp(-11 * dt)
+        const dampingSpeed = window.innerWidth < 768 ? 16 : 11
+        const damping = 1 - Math.exp(-dampingSpeed * dt)
         smoothProgress += diff * damping
         rafId = window.requestAnimationFrame(tick)
       }
@@ -478,64 +466,13 @@ export function CinematicHeroStory() {
       window.removeEventListener('resize', onResize)
       window.visualViewport?.removeEventListener('resize', onResize)
     }
-  }, [reducedMotion])
-
-  // Accessible static hero view when OS Reduced Motion is enabled
-  if (reducedMotion) {
-    return (
-      <section
-        aria-label="MSK Shahul Bhai Biryani – Taste Tradition Together"
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#6E1423] via-[#4C0B17] to-[#2B060D] pt-20 pb-8 text-white sm:pt-24 sm:pb-10"
-      >
-        <div className="mx-auto hidden w-full max-w-7xl px-5 pt-4 text-center sm:px-8 portrait:block">
-          <h1 className="font-serif text-3xl leading-tight font-extrabold text-white">
-            THE TASTE THAT BRINGS <em className="text-gold italic">EVERYONE TOGETHER.</em>
-          </h1>
-        </div>
-
-        <div className="relative my-auto w-full flex-1 flex items-center justify-center px-0 lg:px-6">
-          <img
-            src={assetUrl('animations/msk-hero/final-banner.webp')}
-            srcSet={`${assetUrl('animations/msk-hero/final-banner-sm.webp')} 800w, ${assetUrl('animations/msk-hero/final-banner.webp')} 1280w`}
-            sizes="100vw"
-            alt="Shahul Bhai with steaming biryani platter and MSK Shahul Bhai Biryani banner"
-            width={FRAME_WIDTH}
-            height={FRAME_HEIGHT}
-            fetchPriority="high"
-            className="mx-auto max-h-[76svh] w-full max-w-7xl object-contain"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8 sm:pr-44 lg:px-10">
-          <p className="hidden text-xs tracking-[0.16em] text-gold-soft uppercase lg:block">
-            {BRAND.areaSummary}
-          </p>
-          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-            <Link
-              to="/menu/"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg border border-gold/60 bg-brand-primary px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md"
-            >
-              <span>EXPLORE OUR MENU</span>
-              <ArrowRight className="h-4 w-4 text-gold-soft" />
-            </Link>
-            <Link
-              to="/about/#visit"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-gold/55 bg-white px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase shadow-md"
-            >
-              <MapPin className="h-4 w-4 text-brand-primary" />
-              <span>CONTACT US</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-    )
-  }
+  }, [])
 
   return (
     <section
       ref={trackRef}
       aria-label="MSK Shahul Bhai Biryani interactive scroll hero showcase"
-      className="relative h-[300svh] bg-[#3F0913] sm:h-[320svh] lg:h-[340svh]"
+      className="relative h-[240svh] bg-[#3F0913] sm:h-[290svh] lg:h-[340svh]"
     >
       <div
         ref={stickyRef}
@@ -734,7 +671,7 @@ export function CinematicHeroStory() {
           </div>
 
           {/* Bottom Dock Actions (positioned cleanly below artwork on both desktop & mobile) */}
-          <div className="mr-12 flex flex-col items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-[#2B060D]/84 px-3 py-2.5 backdrop-blur-md min-[360px]:mr-14 min-[360px]:gap-2.5 min-[360px]:px-3.5 sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
+          <div className="mr-15 flex flex-col items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-[#2B060D]/84 px-3 py-2.5 backdrop-blur-md min-[360px]:mr-16 min-[360px]:gap-2.5 min-[360px]:px-3.5 sm:mr-36 sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
             <div className="flex w-full flex-wrap items-center justify-center gap-2 min-[360px]:gap-2.5 sm:w-auto sm:justify-start">
               <MagneticWrap className="flex-1 sm:flex-initial" strength={3.5}>
                 <Link

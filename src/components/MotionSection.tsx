@@ -120,7 +120,6 @@ export function MagneticWrap({
       if (e.pointerType !== 'mouse') return
       const el = wrapRef.current
       if (!el) return
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
       const rect = el.getBoundingClientRect()
       const relX = (e.clientX - rect.left) / rect.width - 0.5

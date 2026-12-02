@@ -110,14 +110,9 @@ function subscribeElement(
   }
 }
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 /**
  * Repeatable Intersection Observer hook with SSR visibility, pooled observers,
- * fast-scroll mobile fallback sync, and reduced-motion safety.
+ * and fast-scroll mobile touch fallback sync.
  */
 export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
   options: UseRepeatInViewOptions = {}
@@ -137,16 +132,10 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     const el = ref.current
     if (!el) return
 
-    if (disabled || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    if (disabled || typeof IntersectionObserver === 'undefined') {
       setState('visible')
       return
     }
-
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onMotionPrefChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setState('visible')
-    }
-    mediaQuery.addEventListener?.('change', onMotionPrefChange)
 
     const isTouchViewport = window.innerWidth < 1024
     const effectiveRootMargin =
@@ -163,10 +152,6 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     let hasRevealedOnce = initiallyVisible
 
     const checkRectFallback = () => {
-      if (mediaQuery.matches) {
-        setState('visible')
-        return
-      }
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight || document.documentElement.clientHeight || 800
       if (r.bottom > 0 && r.top < vh * 1.04) {
@@ -178,11 +163,6 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     const unregisterFallback = registerWaitingSync(el, checkRectFallback)
 
     const unsubscribe = subscribeElement(el, effectiveThreshold, effectiveRootMargin, (entry) => {
-      if (mediaQuery.matches) {
-        setState('visible')
-        return
-      }
-
       const vh = window.innerHeight || document.documentElement.clientHeight || 800
       const bRect = entry.boundingClientRect
       const isEntering =
@@ -210,7 +190,6 @@ export function useRepeatInView<T extends HTMLElement = HTMLDivElement>(
     return () => {
       unsubscribe()
       unregisterFallback()
-      mediaQuery.removeEventListener?.('change', onMotionPrefChange)
     }
   }, [once, threshold, rootMargin, minIntersectHeight, disabled])
 
