@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://risa113.github.io/msk-shahul-bhai/animations/msk-hero/final-banner.webp</image:loc>
+      <image:title>MSK Shahul Bhai Biryani Interactive Restaurant Banner</image:title>
+      <image:caption>Shahul Bhai with steaming biryani platter and MSK Shahul Bhai Biryani emblem in Melapalayam, Tirunelveli</image:caption>
+      <image:geo_location>Melapalayam, Tirunelveli, Tamil Nadu, India</image:geo_location>
+    </image:image>
     <image:image>
       <image:loc>https://risa113.github.io/msk-shahul-bhai/images/msk-shahul-bhai-biryani-founder.webp</image:loc>
       <image:title>MSK Shahul Bhai Biryani Founder &amp; Brand Banner</image:title>
@@ -86,7 +92,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/menu/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -266,7 +272,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/menu/mandi/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -302,7 +308,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/signature/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -332,7 +338,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/catering/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -356,7 +362,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/wedding-catering/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -380,7 +386,7 @@
   </url>
   <url>
     <loc>https://risa113.github.io/msk-shahul-bhai/about/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
